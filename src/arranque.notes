@@ -1,0 +1,54 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x0320 Lo primero del juego. Los tres bloques estan seguidos en 0x0320-0xCE4B; los sube a donde se ejecutan, 0x5B00-0xFFEF y 0x2F00-0x3A53, y salta.
+L 0x0320 mudanza Sube el juego a su sitio y arranca
+B 0x033A Una entrada para trucos: si en 0x02BC hay tres 0xC9, detras va una lista de cambios (cuantos, y cada uno direccion y valor) que se hace
+B 0x033A sobre el juego antes de empezar. El cargador trae esos 100 bytes de 0xDAC0, donde esta cinta no escribe nada.
+L 0x033F busca_lista Mira si hay lista de cambios
+L 0x0349 un_cambio Hace un cambio
+L 0x0352 a_jugar Salta al juego
+D 0x0355 0x0360 hueco_ff Relleno
+D 0x0360 0x03B5 relleno Relleno: lineas alternas de 0x00 y 0xFF, como sale la RAM al encender
+B 0x03B5 El zumbador del Spectrum, el BEEPER de su ROM, en su misma direccion (0x03B5) y con las mismas cuentas; solo cambia el puerto: en vez del bit 4
+B 0x03B5 de 0xFE, el bit 7 de 0xAA, el altavoz de las teclas. HL = medio periodo, en unidades de 4 ciclos; DE = vueltas menos 1.
+L 0x03B5 zumbador Hace sonar el altavoz: DE + 1 vueltas de onda, medio periodo HL
+L 0x03D6 medio_periodo Espera medio periodo
+L 0x03F2 media_vuelta La otra mitad de la onda
+L 0x03F6 fin_zumbador Acaba
+D 0x03F8 0x1BF8 colores_partida Los colores de la pantalla de juego, como van en la VRAM: 768 casillas de 8 bytes. Los copia 0x365D
+F 0x03F8 8
+D 0x1BF8 0x1E08 colores_bandoleros Los colores de los dos bandoleros del menu: 88 lineas de 6 bytes. Los copia 0x324C
+F 0x1BF8 6
+C 0x0321 pila provisional
+C 0x0324 el final de lo cargado
+C 0x0327 el final de su sitio
+C 0x032a 42.224 bytes
+C 0x032d hacia atras, porque se pisan
+C 0x032f y la parte del MSX
+C 0x0335 2.900 bytes
+C 0x033a donde el cargador dejo 100 bytes de 0xDAC0
+C 0x033d tres 0xC9 seguidos?
+C 0x0342 no hay: a jugar
+C 0x0348 cuantos cambios
+C 0x0349 direccion
+C 0x034d valor
+C 0x034f escribe
+C 0x0352 al juego, en msx.asm
+C 0x03b7 lo que HL tiene por debajo de 4 va en nops
+C 0x03bf 0 a 3
+C 0x03c1 salta 0, 1, 2 o 3 nops
+C 0x03c7 el color del borde del Spectrum
+C 0x03ca aqui solo da ceros
+C 0x03d1 fila 0 del teclado y altavoz apagado
+C 0x03d3 hasta aqui, los cuatro nops posibles
+C 0x03d4 cuenta alta
+C 0x03d5 y baja
+C 0x03df cambia el altavoz
+C 0x03e4 el resto de HL
+C 0x03e5 en que mitad va
+C 0x03e7 la segunda
+C 0x03e9 quedan vueltas?
+C 0x03eb no
+C 0x03ed HL otra vez
+C 0x03f0 otra mitad
+C 0x03f4 con un ciclo mas de cuenta
+C 0x03e1 la fila del teclado

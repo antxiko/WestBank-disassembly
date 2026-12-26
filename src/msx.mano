@@ -1,0 +1,292 @@
+D 0x2F00 0x2F80 tabla_colores La tabla de colores: el color del Spectrum (brillo, papel y tinta, 0 a 127) pasado a un byte de color de la VRAM
+F 0x2F00 8
+D 0x2F80 0x3000 relleno_1 Relleno: lo que queda detras de la tabla
+B 0x3000 Todo este trozo es la parte propia del MSX. El juego sigue pensando en la pantalla del Spectrum (direcciones desde 0x4000, colores de casilla)
+B 0x3000 y estas rutinas, puestas encima de las suyas con un jp o un call, lo pasan a la VRAM en SCREEN 2.
+L 0x3000 borra_pantalla Borra la pantalla, fondo negro y tinta blanca
+3000 papel 0, tinta 7
+L 0x3002 borra_con_color Borra la pantalla con el color A del Spectrum
+= 3002 la tabla de colores|cada uno esta en su numero|el color del MSX|lo escribe en el ld a de 0x3051||los patrones, desde 0x0000||||y ya para escribir|0x300 casillas de 8 bytes
+L 0x3017 borra_patrones Pone a cero los patrones
+L 0x3051 borra_colores Llena los colores con el de la partida
+= 3051 el color|||una linea||||otra||||otra||||otra||||otra||||otra||||otra||||otra||otra casilla||||los nombres, del 0 al 255 tres veces|a la VRAM||
+L 0x3089 pon_interrupcion Pone la interrupcion en 0x0038; no la llama nadie, 0x3479 hace lo mismo
+= 3089 |jp|||0x3097||||
+B 0x3097 La interrupcion, en cada cuadro. Solo mueve el azar y le quita el aviso al VDP: no hay musica ni lee el teclado.
+L 0x3097 interrupcion Mueve el azar y vuelve
+= 3097 ||||el azar cambia en cada cuadro|leer el estado apaga el aviso||||
+B 0x30A5 HL = direccion de la pantalla del Spectrum; DE = dibujo, por filas de C bytes; B = lineas; C = columnas. La VRAM va casilla a casilla, asi que
+B 0x30A5 para cada casilla salta de C en C por el dibujo.
+L 0x30A5 copia_a_pantalla Copia un dibujo a la pantalla
+L 0x30C1 copia_fila Una fila de casillas
+L 0x30CC copia_casilla Las ocho lineas de una casilla
+L 0x3102 copia_otra_fila La fila siguiente del dibujo
+B 0x310F Como 0x30A5, pero con XOR sobre lo que hay: lee antes el trozo de la VRAM a 0x2800. Dos veces seguidas, y queda como estaba.
+L 0x310F copia_con_xor Copia un dibujo con XOR
+3138 C x 8
+L 0x313A xor_fila Una fila de casillas
+L 0x3145 xor_casilla Las ocho lineas de una casilla
+L 0x31AD lee_pantalla Trae de la VRAM a 0x2800 el trozo que se va a cambiar
+L 0x31CD lee_fila Una fila de casillas
+L 0x31D8 lee_casilla Las ocho lineas de una casilla
+B 0x3218 HL = siete colores del Spectrum; DE = direccion de la tabla de colores de la VRAM, con el bit de escribir.
+L 0x3218 pinta_franja Pinta los colores de siete casillas seguidas
+= 3218 |siete casillas|||||la tabla de colores
+L 0x3224 pinta_franja_casilla Las ocho lineas de una casilla, del mismo color
+L 0x324B nada No hace nada: en el Spectrum aqui se llenaba una linea de colores
+B 0x324C Los dos bandoleros del menu van con un color por linea, el mismo dibujo dos veces.
+L 0x324C color_bandoleros Pinta los colores de los dos bandoleros del menu
+= 324c los colores, en arranque.asm|casilla 1 de la fila 6|6 columnas||11 filas||||casilla 25 de la fila 6|||||
+B 0x3272 HL = direccion de los colores del Spectrum; C = color del texto (0 a 7). Cada letra son dos casillas de alto, y el color va cambiando linea a linea.
+L 0x3272 color_letra Pinta los colores de una letra
+= 3272 |||la fila de casillas en 0x2000||||cual de los ocho degradados|||||||||
+L 0x328C color_letra_hl Pinta una letra con el degradado HL
+328c dos casillas
+D 0x32DB 0x335B degradados Los ocho degradados de las letras, de 16 lineas cada uno
+F 0x32DB 16
+B 0x335B Las dos lineas del menu que dicen con que se juega. D y E = 7 para lo elegido, que va en azules, y 2 para lo otro, que se queda en rojos.
+L 0x335B marca_opciones Marca TECLADO o JOYSTICK en el menu
+= 335b |fila 9, columna 11|||||||tres filas mas abajo|||||
+L 0x3370 marca_opcion Pinta los colores de diez letras
+L 0x337F marca_letra Una letra
+L 0x338D fondo_duelo Pone los colores del duelo: la calle, el cielo y el suelo
+= 338d 384 casillas de cielo|desde la fila 5|la fila 16|el horizonte|los colores del suelo de la pantalla de juego||las filas 22 y 23|
+L 0x33A5 fondo_fases Pone los colores de la pantalla de elegir la fase
+= 33a5 256 casillas de cielo|desde la fila 5|la fila 13|el horizonte
+L 0x33B1 cielo Llena BC casillas con el color del cielo
+= 33b1 el ld bc de 0x33C5|desde la fila 5||||||||papel 5, tinta 0: cian|||
+L 0x33CC llena_casillas Llena casillas con el color L
+L 0x33FB horizonte Pinta tres filas de casillas con el degradado del horizonte
+33fb 32 columnas
+= 33fd |||una columna||tres filas|||||la columna de al lado|||||
+D 0x3419 0x3431 horizonte_colores El degradado del horizonte: 24 lineas
+F 0x3419 8
+L 0x3431 color_dos_casillas Pinta dos casillas seguidas con el color C del Spectrum
+= 3431 |||||||y ya para escribir|la tabla de colores|||dos casillas|||
+L 0x344C color_casilla Llena casillas con el color A
+B 0x3479 Aqui empieza el juego.
+L 0x3479 inicio Pone la interrupcion y va del menu a la partida, para siempre
+L 0x3493 al_menu Vuelve al menu
+B 0x34AE La tabla de puntuaciones viene del Spectrum con marcas mas altas. Aqui se le quitan 200.000 puntos a cada una, y las que no llegan se quedan en 100.
+L 0x34AE baja_records Quita 200.000 puntos a cada marca
+= 34ae las 30 marcas, de seis cifras||
+L 0x34B6 baja_una_marca Baja una marca
+L 0x34D3 otra_marca La marca siguiente
+B 0x34D6 El teclado se lee de los puertos 0xAA y 0xA9, sin la BIOS.
+L 0x34D6 lee_numeros Lee las teclas de los numeros
+= 34d6 fila 0: del 0 al 7|||bit 0, el 1; bit 1, el 2; bit 2, el 3; y el 0, en el acarreo y en el bit 7
+L 0x34DE espera_tecla Espera a que se pulse una tecla
+34de una antes de la fila 0
+L 0x34EE espera_soltar Espera a que no haya ninguna tecla pulsada
+34ee una antes de la fila 0
+= 34f2 ||pasada la 8||||XOR de las nueve filas||
+= 3500 |nueve filas sin tecla dan 0xFF||
+B 0x3507 Mover: O y P o las flechas. Devuelve 0xFF con los bits a cero de lo pulsado: el 0, derecha; el 1, izquierda.
+L 0x3507 lee_mover Lee las teclas de mover
+D 0x3549 0x354A mover_antes Lo que habia pulsado la vez anterior
+L 0x354A nombres_en_orden Deja las casillas de la pantalla en su sitio despues de correr las puertas
+L 0x3554 lee_letras_k_r Lee la fila de la K a la R
+= 3554 fila 4|||
+L 0x355B borde_negro Pone el borde negro
+= 355b ||deja A = 1|
+L 0x3562 borde_color Pone el borde del color A del Spectrum
+= 3562 ||y deja B = 3|
+B 0x356A Recorre las filas 0 a 8 y devuelve en A el caracter de la primera tecla pulsada, o 0.
+L 0x356A lee_tecla Lee una tecla para escribir el nombre
+= 356a sus caracteres|fila 0|nueve filas
+D 0x3598 0x35E1 teclas Que caracter da cada tecla de las filas 0 a 8; 0x0D, RETURN; 0x0C, la de borrar
+F 0x3598 8
+L 0x35E1 lee_joystick Lee el mando del puerto 1
+= 35e1 |registro 15 del PSG|||mando 1||registro 14||||arriba||bit 3
+= 35fd izquierda||bit 1
+= 3602 derecha||bit 0
+= 3607 un boton||bit 4: disparo
+= 360c el otro||tambien
+B 0x3613 La pantalla del Spectrum: 0x4000-0x57FF, tres tercios, linea de la casilla en los tres bits bajos de H. En la VRAM: fila en D, columna y linea en E.
+L 0x3613 dir_vram Pasa una direccion de la pantalla del Spectrum (HL) a la de la VRAM, en DE
+L 0x3629 dir_color Pasa la direccion de un color del Spectrum a la de la pantalla
+= 3629 |el tercio||||||
+L 0x3636 color_msx Pasa el color A del Spectrum al del MSX
+= 3636 |||sin el parpadeo|||||||
+L 0x3645 borde Pone el borde del color A del Spectrum
+D 0x36D0 0x36D1 sin_lector A cero cada vez que se colocan los nombres; no lo lee nadie
+L 0x3656 lee_fila_6 Lee la fila de las mayusculas; no la llama nadie
+L 0x365D color_partida Pone los colores de la pantalla de juego
+= 365d los de arranque.asm|la tabla de colores|6.144 bytes|
+B 0x3669 HL = colores por filas de pixeles; DE = VRAM. Las filas de casillas las escriben antes en 0x3669 y las columnas en 0x3672.
+L 0x3669 color_por_lineas Copia a la VRAM un trozo de colores que va por lineas
+3669 filas de casillas
+B 0x3697 Las puertas se corren moviendo los nombres de las casillas, no los dibujos: 22 pasos de una columna. De las 13 filas de las puertas se mueven
+B 0x3697 una vez cada dos cuadros, y las cinco del suelo, en todos.
+L 0x3697 corre_derecha Corre las puertas hacia la derecha: se pasa a la de la izquierda
+= 3697 |22 pasos
+L 0x36B5 gira_filas_der Gira B filas de 32 casillas una columna a la derecha
+L 0x36D1 corre_izquierda Corre las puertas hacia la izquierda: se pasa a la de la derecha
+= 36d1 |22 pasos
+L 0x36EF gira_filas_izq Gira B filas de 32 casillas una columna a la izquierda
+L 0x370A vuelca_nombres Lleva los 768 nombres a la VRAM, justo despues del cuadro
+370a para que no se vea a medias
+L 0x3719 copia_vram Copia BC bytes de HL a la VRAM DE
+L 0x371D copia_vram_byte Un byte
+L 0x3728 dir_escribir Prepara la VRAM para escribir en HL
+= 3728 ||||sin pasar de 16 KB|escribir||espera|||
+L 0x3736 prepara_nombres Pone en orden los nombres de las casillas
+= 3736 la copia de los nombres|
+L 0x3745 nombres_0_511 Pone en orden los dos primeros tercios; el de abajo no se corre
+= 3745 |||||||
+D 0x3754 0x3A54 nombres La copia en la RAM de la tabla de nombres: 768 casillas
+F 0x3754 32
+3017 una linea
+301b espera al VDP
+303f otra casilla
+3045 la tabla de colores, desde 0x2000
+304e 0x300 casillas
+3081 los nombres, del 0 al 255 tres veces
+30a7 DE = la direccion en la VRAM
+30aa HL = el dibujo
+30ab B / 8 = filas de casillas
+30b2 las que quedan
+30b6 C x 8 bytes
+30bc lo que ocupa una fila del dibujo
+30c3 casillas que quedan
+30cd primera linea
+30d0 la linea siguiente esta C bytes mas alla
+30d1 segunda
+30d5 tercera
+30d9 cuarta
+30dd quinta
+30e1 sexta
+30e5 septima
+30e9 octava
+30ee la casilla de al lado
+30ef cuantas quedan
+30f8 la fila siguiente de la VRAM son 256 bytes mas
+30fb C x 8; 0 es 256
+3102 HL = la fila siguiente del dibujo
+3104 cuantas quedan
+3120 donde ha quedado lo que habia
+3124 B / 8 = filas de casillas
+312f C x 8 bytes
+3146 lo que habia
+3149 con XOR el dibujo
+3152 XOR
+315b XOR
+3164 XOR
+316d XOR
+3176 XOR
+317f XOR
+3188 XOR
+318f la casilla de al lado
+3190 cuantas quedan
+3199 la fila siguiente de la VRAM
+319e la fila siguiente del dibujo
+31a0 cuantas quedan
+31b1 sin el bit de escribir: para leer
+31b7 B / 8 = filas de casillas
+31c2 C x 8 bytes
+31db a 0x2800, seguidas
+3200 cuantas quedan
+3209 la fila siguiente
+3224 el color del Spectrum
+3225 el del MSX
+3244 la casilla siguiente
+3265 6 columnas
+326a 11 filas
+327a la tabla de colores
+3281 cual de los ocho degradados
+3283 x 16
+3297 una linea del degradado
+32cf la casilla de debajo
+32d0 cuantas quedan
+3370 diez letras
+3373 el degradado 2
+337a el 2: sin elegir
+337c elegida: el degradado 1
+3387 la letra de al lado
+3410 la columna de al lado
+347a un jp
+347c en 0x0038
+3486 en el Spectrum, debajo del BASIC
+348f el borde, negro
+3496 0x5000: un dibujo en blanco
+34a3 se juega con el teclado y desde la fase 1
+34a9 el menu, la partida y las puntuaciones
+34b1 30 marcas
+34b3 de seis cifras
+34b6 la primera cifra
+34b7 un 2?
+34bb no: 000100
+34c4 el 1
+34cf el 2 se queda en 0
+34e0 la fila siguiente
+34e2 pasada la 8
+34e4 desde la fila 0 otra vez
+34eb alguna pulsada
+34f2 la fila siguiente
+34f4 pasada la 8
+34fc XOR de las nueve filas
+3501 nueve filas sin tecla dan 0xFF
+3503 queda alguna
+3507 nada pulsado
+3509 fila 4: K L M N O P Q R
+350f la P
+3513 derecha
+3515 la O
+3519 izquierda
+351b fila 8: espacio y flechas
+3521 la flecha derecha
+3525 derecha
+3527 la flecha izquierda
+352b izquierda
+3532 derecha pulsada?
+3536 y antes?
+3538 se acaba de soltar: los nombres, en orden
+353b izquierda pulsada?
+353f y antes?
+3541 se acaba de soltar
+354e los dos tercios de arriba
+3551 a la VRAM
+3572 ocho teclas
+3579 el bit que sale, a 0
+357b pulsada
+3580 la fila siguiente
+3584 ninguna
+358d el espacio vale
+3590 los numeros y las letras salen con 0x20 mas
+3595 RETURN y BS, como son
+35f8 abajo
+35fb bit 2
+3614 el tercio, y el bit de escribir
+3619 la fila dentro del tercio, de los tres bits altos de L
+3622 D = fila
+3624 la linea de la casilla
+3626 y la columna x 8
+3648 de tinta a papel
+364e solo cuenta el medio byte bajo
+366d ocho lineas
+3676 de uno en uno
+3680 la casilla de al lado
+3688 la linea siguiente
+368e la fila de debajo
+369c los pasos pares
+369e la fila 3, por el final
+36a1 13 filas
+36a6 la fila 16
+36a9 5 filas
+36bb diez casillas antes
+36bc la que entra por la izquierda
+36c4 las otras 31, una a la derecha
+36c6 por el otro lado
+36c8 la fila de debajo
+36d6 los pasos pares
+36d8 la fila 3, por el principio
+36db 13 filas
+36e0 la fila 16
+36e3 5 filas
+36f5 diez casillas despues
+36f6 la que entra por la derecha
+36fe las otras 31, una a la izquierda
+3700 por el otro lado
+3702 la fila de debajo
+3740 tres veces 256
+374f dos veces 256

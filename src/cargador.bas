@@ -1,0 +1,2 @@
+10 COLOR 15,1,1:SCREEN 2
+20 BLOAD"cas:",R

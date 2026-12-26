@@ -1,0 +1,11 @@
+B 0x88B8 Los 100 primeros bytes del bloque de la pantalla son un programa que la vuelca con la BIOS y restos. En esta cinta no se ejecuta: el cargador
+B 0x88B8 lee el bloque en 0x88B8 y lleva el dibujo a la VRAM por su cuenta (0xD766), saltandoselos.
+L 0x88B8 pinta_portada Vuelca la pantalla de carga con la BIOS; nadie la llama
+= 88b8 ||los patrones|||||los colores|||||
+D 0x88DA 0x88DB resto_ret Otro ret, de sobra
+L 0x88DB resto_ranuras Resto de otra rutina: busca la pila y toca 0xFFFF; nadie la llama
+D 0x88F0 0x891C relleno Relleno sin uso
+D 0x891C 0xA11C portada_dibujo Los patrones de la pantalla de carga: 768 casillas de 8 bytes, de izquierda a derecha y de arriba abajo
+F 0x891C 8
+D 0xA11C 0xB91C portada_colores Sus colores, en el mismo orden: medio byte de tinta y medio de papel por linea
+F 0xA11C 8

@@ -1,0 +1,72 @@
+0xC7C0  # 0x34A9 (msx): el menu y la partida
+0xCBC6  # tabla de saltos 0xCBB4, +18: copia a la pantalla
+0xCBD2  # tabla de saltos 0xCBB4, +0: escribe un texto
+0xCC5A  # tabla de saltos, +3: las vidas
+0xCDDC  # tabla de saltos, +12: suma los puntos
+0xD5B0  # tabla de saltos, +15: direccion de una figura
+0xD5E6  # tabla de saltos, +18: copia a la pantalla
+0xD5FA  # tabla de saltos, +21: copia con XOR
+0xCD90  # tabla de saltos, +24: los puntos
+0x5D03  # resto del arranque del Spectrum
+0x5D3F  # resto: vuelve al menu
+0x6500  # 0x6427 y otras: el disparo al centro
+0x6502  # 0xC01B: el disparo a la derecha
+0x6504  # 0xD382: el disparo a la izquierda
+0x6580  # cinco disparos seguidos; nadie los llama
+0x6600  # 0xD42D: corre las puertas
+0x6603  # resto del Spectrum: correr la pantalla byte a byte
+0x6700  # 0xD449: corre las puertas al otro lado
+0x6703  # resto del Spectrum: lo mismo al otro lado
+0xC051  # resto del Spectrum: borrar la pantalla
+0xC074  # resto del Spectrum: copiar a la pantalla
+0xC085  # resto del Spectrum
+0xC474  # resto del Spectrum: los colores del duelo
+0xC5F6  # C5BD la mete en HL y 0xC5F5 salta a ella
+0xC6E5  # C5A1 la mete en HL y 0xC5F5 salta a ella
+0xC72D  # resto del Spectrum
+0xC9D3  # resto del Spectrum
+0xCC27  # resto del Spectrum
+0xCD7E  # resto del Spectrum: escribir un texto con la ROM (rst 0x10)
+0xCE42  # fase 1: 0xC878 la mete en 0xCE1F
+0xCE6F  # fase 2: 0xC883
+0xCE5F  # fase 3: 0xC88F
+0xCE55  # fase 4: 0xC89C
+0xCE7E  # fase 5: 0xC8A9
+0xCE8D  # fase 6: 0xC8B6
+0xCE9C  # fase 7 y siguientes: 0xC8C3
+0xCED8  # 0xD75B la mete en DE para 0xD5A3: han dado al bandolero
+0xCF91  # 0xD4ED y 0xD524: han dado a un cliente
+0xCFDD  # 0xD934: han dado al del traje antes de tiempo
+0xCFE2  # 0xD981: han dado al del traje cuando saca
+0xD037  # 0xDA59: han dado al pistolero antes de tiempo
+0xD040  # 0xDA6F: han dado al pistolero cuando saca
+0xD192  # rutina de una puerta: 0xCEB8 la apunta en su hueco de 0xCE14
+0xD1B7  # rutina de una puerta: 0xCED8
+0xD1DC  # rutina de una puerta: 0xCEFC
+0xD201  # rutina de una puerta: 0xCF34 y 0xCF67
+0xD226  # rutina de una puerta: 0xCF91
+0xD241  # rutina de una puerta: 0xCFB7
+0xD265  # rutina de una puerta: 0xCFE2
+0xD289  # rutina de una puerta: 0xD019
+0xD2AD  # rutina de una puerta: 0xD040
+0xD2D7  # 0xD2D2 la deja en la pila: que hace con lo leido del mando
+0xD392  # mando: 0xC7F6 la mete en 0xCE12
+0xD39B  # teclado: 0xC7EF la mete en 0xCE12
+0xD395  # resto del Spectrum: leer el mando
+0xD5E9  # resto del Spectrum: copiar a la pantalla
+0xD5FD  # resto del Spectrum: copiar con XOR
+0xD610  # resto del Spectrum: la linea de abajo
+0xD6AB  # resto del Spectrum
+0xD714  # resto del Spectrum
+0xD84B  # 0xD886 la apunta: el tiro a la bolsa
+0xD85D  # 0xD898 la apunta: el tiro a la bomba
+0xD863  # 0xCF23 la apunta: el tiro a un sombrero
+0xF9CE  # resto del Spectrum: copiar a la pantalla
+0xFAD7  # resto del Spectrum
+0xFE9B  # resto del Spectrum: los colores del menu
+0xFEE0  # resto del Spectrum
+0xF880  # 0xCD4E
+0xF960  # 0xCBA0
+0xFA00  # 0xC7E2
+0xFD80  # 0xCAF8: el truco que el MSX no deja usar
+0xFE00  # 0xC7E8: el menu

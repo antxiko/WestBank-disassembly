@@ -1,0 +1,2 @@
+0x88B8  # el programa que venia con la pantalla: nadie lo llama, el cargador la vuelca por su cuenta (0xD766)
+0x88DB  # resto: detras del ret

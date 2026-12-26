@@ -1,0 +1,12 @@
+0xD73C  # la direccion de arranque del BIN
+0xD7E2  # restos de la biblioteca de ranuras: seis entradas seguidas, el cargador usa solo tres
+0xD7E7
+0xD7EC
+0xD8AA  # 0xD842 lo copia a 0xAFC8 y 0xD88A lo llama alli: el ENASLT de la BIOS
+0xD8B7
+0xD8EE
+0xD971  # salto de la rutina de lectura a su bucle
+0xD9C3
+0xD8CA  # 0xAFC8 en la copia: call 0xAFE8
+0xD9D6  # resto: parar el motor; nadie lo llama
+0xD9E5  # resto

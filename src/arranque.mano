@@ -1,0 +1,28 @@
+B 0x0320 Lo primero del juego. Los tres bloques estan seguidos en 0x0320-0xCE4B; los sube a donde se ejecutan, 0x5B00-0xFFEF y 0x2F00-0x3A53, y salta.
+L 0x0320 mudanza Sube el juego a su sitio y arranca
+= 0320 |pila provisional|el final de lo cargado|el final de su sitio|42.224 bytes|hacia atras, porque se pisan|y la parte del MSX||2.900 bytes||donde el cargador dejo 100 bytes de 0xDAC0|tres 0xC9 seguidos?
+B 0x033A Una entrada para trucos: si en 0x02BC hay tres 0xC9, detras va una lista de cambios (cuantos, y cada uno direccion y valor) que se hace
+B 0x033A sobre el juego antes de empezar. El cargador trae esos 100 bytes de 0xDAC0, donde esta cinta no escribe nada.
+L 0x033F busca_lista Mira si hay lista de cambios
+= 033f ||no hay: a jugar||||cuantos cambios||
+L 0x0349 un_cambio Hace un cambio
+= 0349 direccion||||valor||escribe|
+L 0x0352 a_jugar Salta al juego
+0352 al juego, en msx.asm
+D 0x0355 0x0360 hueco_ff Relleno
+D 0x0360 0x03B5 relleno Relleno: lineas alternas de 0x00 y 0xFF, como sale la RAM al encender
+B 0x03B5 El zumbador del Spectrum, el BEEPER de su ROM, en su misma direccion (0x03B5) y con las mismas cuentas; solo cambia el puerto: en vez del bit 4
+B 0x03B5 de 0xFE, el bit 7 de 0xAA, el altavoz de las teclas. HL = medio periodo, en unidades de 4 ciclos; DE = vueltas menos 1.
+L 0x03B5 zumbador Hace sonar el altavoz: DE + 1 vueltas de onda, medio periodo HL
+= 03b5 ||lo que HL tiene por debajo de 4 va en nops||||| 0 a 3|salta 0, 1, 2 o 3 nops||el color del borde del Spectrum|aqui solo da ceros|||||fila 0 del teclado y altavoz apagado
+03d3 hasta aqui, los cuatro nops posibles
+= 03d4 cuenta alta|y baja
+L 0x03D6 medio_periodo Espera medio periodo
+= 03d6 |||||cambia el altavoz|||el resto de HL|en que mitad va|la segunda|quedan vueltas?||no|HL otra vez|||otra mitad
+L 0x03F2 media_vuelta La otra mitad de la onda
+= 03f2 ||con un ciclo mas de cuenta
+L 0x03F6 fin_zumbador Acaba
+D 0x03F8 0x1BF8 colores_partida Los colores de la pantalla de juego, como van en la VRAM: 768 casillas de 8 bytes. Los copia 0x365D
+F 0x03F8 8
+D 0x1BF8 0x1E08 colores_bandoleros Los colores de los dos bandoleros del menu: 88 lineas de 6 bytes. Los copia 0x324C
+F 0x1BF8 6

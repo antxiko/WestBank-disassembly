@@ -1,0 +1,961 @@
+D 0x5B00 0x5C00 zona_borrar Hueco de 256 bytes a cero; al jugar, los 64 de 0x5B80 son la tabla de saltos y desde 0x5BC0 van los duelistas o el nombre
+D 0x5C00 0x5D03 variables_spectrum Las variables del sistema de un Spectrum, tal como estaban al grabar la memoria. El juego usa 0x5C78, 0x5CB0 y 0x5CB1
+B 0x5D03 Lo que queda del arranque del Spectrum. Empezaba en 0x5D00 esperando una tecla y borrando la pantalla; un jp 0x3479 le tapa el principio.
+L 0x5D03 arranque_spectrum El arranque del Spectrum; no se llega aqui
+L 0x5D3F fin_spectrum Seguia con el menu
+D 0x5D42 0x5F5F hueco_1 "jp 0xEA90", el regreso al ensamblador con que se escribio (sale al final de trece trozos), y ceros
+D 0x5F5F 0x6000 pila_spectrum Restos de la pila y de la zona de trabajo del BASIC del Spectrum
+D 0x6000 0x61E0 nombres_records Los nombres de la tabla de puntuaciones, 30 de 16 letras
+F 0x6000 16
+D 0x61E0 0x6200 nombre_31 Sitio de dos nombres mas: al meter uno, el ultimo se cae aqui
+F 0x61E0 16
+D 0x6200 0x62B4 marcas Las 30 marcas de seis cifras, sin los 200.000 puntos que 0x34AE les quita al empezar
+F 0x6200 6
+D 0x62B4 0x6300 marcas_2 Mas marcas, que no se ven, y el sitio de la que se cae
+F 0x62B4 6
+D 0x6300 0x6380 hueco_2 El final de la ultima marca y ceros
+B 0x6380 La pantalla de N NIVEL: las teclas 1, 2 y 3 empiezan por la fase 1, la 3 o la 6.
+L 0x6380 elige_fase Pinta la pantalla de elegir la fase y espera el 1, el 2 o el 3
+L 0x63E5 elige_tecla Espera la tecla
+L 0x63F4 elige_1 Empieza en la fase 1
+L 0x6405 elige_2 Empieza en la fase 3
+L 0x6416 elige_3 Empieza en la fase 6
+L 0x6427 tumba Tira a la figura elegida
+L 0x643A pinta_elegible Pinta la figura A en la puerta B de las tres
+= 643a |||||||||||88 lineas|6 columnas||
+L 0x6457 parpadea_fase Ocho parpadeos del rotulo elegido
+L 0x647C rotulo_elegible Escribe un rotulo debajo de la figura A
+D 0x6492 0x64AC t_elige Texto: ELIGE LA FASE QUE QUIERAS
+D 0x64AC 0x64B3 t_fase_1 Texto: FASE 1
+D 0x64B3 0x64BA t_fase_3 Texto: FASE 3
+D 0x64BA 0x64C1 t_fase_6 Texto: FASE 6
+D 0x64C1 0x64C8 t_seis_blancos Texto: seis espacios
+D 0x64C8 0x6500 hueco_3 "jp 0xEA90" y ceros
+B 0x6500 Los tres disparos: el mismo ruido, con numeros distintos segun la puerta.
+L 0x6500 disparo_centro El disparo a la puerta del centro
+L 0x6502 disparo_derecha El disparo a la puerta de la derecha
+L 0x6504 disparo_izquierda El disparo a la puerta de la izquierda
+D 0x6506 0x651F hueco_4 Espacios y ceros
+D 0x651F 0x6537 disparos Los tres disparos, dos partes cada uno: vueltas, pulsos por vuelta, largo del pulso y silencio
+F 0x651F 4
+L 0x6537 toca_centro Toca el del centro
+L 0x653F toca_derecha Toca el de la derecha
+L 0x6547 toca_izquierda Toca el de la izquierda
+L 0x654F toca_disparo Toca las dos partes de un disparo
+= 654f |||||la segunda parte
+B 0x655E El altavoz es el bit 7 del puerto 0xAA. En el Spectrum era el bit 4 de 0xFE.
+L 0x655E ruido Hace una parte: C pulsos de largo B y un silencio D, E veces
+= 655e |fila 0 y altavoz apagado
+= 6563 ||
+= 656a cambia el altavoz
+= 6571 la espera||||
+B 0x6580 Cinco disparos seguidos, con pausas de 3, 5, 2 y 2 cuadros. No los llama nadie.
+L 0x6580 rafaga Cinco disparos seguidos; no la llama nadie
+L 0x65A2 toca_rafaga El disparo de la rafaga
+D 0x65AA 0x6600 hueco_5 Dos "jp 0xEA90" y ceros
+B 0x6600 Correr las puertas. En el MSX es un jp a msx.asm; detras queda la rutina del Spectrum, que movia la pantalla byte a byte y ya no se usa.
+L 0x6600 a_la_derecha Corre las puertas para ver la de la derecha
+L 0x6603 zx_izq Un paso de correr la pantalla del Spectrum; no se usa
+L 0x6610 zx_izq_puertas Corre las 13 filas de las puertas y sus colores
+L 0x6647 zx_izq_suelo Corre las cuatro filas del suelo
+D 0x6663 0x6664 ret_suelto Un ret de sobra
+L 0x6664 zx_guarda_col Guarda la columna que se va a perder
+L 0x6681 zx_guarda_color Guarda sus colores
+L 0x668E zx_corre_color Corre los colores
+L 0x66A0 zx_corre_fila Corre las lineas de una fila de casillas
+L 0x66BA zx_corre_linea Corre las ocho lineas
+L 0x66D2 zx_tercio Pasa al tercio siguiente
+D 0x66D7 0x6700 hueco_6 "jp 0xEA90" y ceros
+L 0x6700 a_la_izquierda Corre las puertas para ver la de la izquierda
+L 0x6703 zx_der Lo mismo que 0x6603 al otro lado; no se usa
+L 0x6710 zx_der_puertas Corre las 13 filas de las puertas y sus colores
+L 0x6747 zx_der_suelo Corre las cuatro filas del suelo y sus colores
+L 0x677E zx_guarda_col_d Guarda la columna que se va a perder
+L 0x679B zx_guarda_color_d Guarda sus colores
+L 0x67A8 zx_corre_color_d Corre los colores
+L 0x67BA zx_corre_fila_d Corre las lineas de una fila de casillas
+L 0x67D4 zx_corre_linea_d Corre las ocho lineas
+L 0x67EC zx_tercio_d Pasa al tercio siguiente
+D 0x67F1 0x6800 hueco_7 "jp 0xEA90" y ceros
+D 0x6800 0xBA80 figuras Las 40 figuras, de 48 x 88 puntos: 88 lineas de 6 bytes (528 cada una)
+F 0x6800 6
+D 0xBA80 0xBCE8 puerta_cerrada La puerta cerrada: 88 lineas de 7 bytes
+F 0xBA80 7
+D 0xBCE8 0xBEA0 puerta_poco_abierta La puerta un poco abierta: 88 lineas de 5 bytes, encima de la figura
+F 0xBCE8 5
+D 0xBEA0 0xBFA8 puerta_medio_abierta La puerta medio abierta: 88 lineas de 3 bytes
+F 0xBEA0 3
+D 0xBFA8 0xC000 puerta_abierta La puerta abierta, de canto: 88 lineas de 1 byte
+F 0xBFA8 8
+B 0xC000 Le han dado al jugador: pantalla negra, un BANG rojo que crece y se deshace, y dos disparos.
+L 0xC000 le_han_dado El BANG
+= c000 |3 cuadros|BANG pequeno||3 cuadros|mediano||3 cuadros|grande||||6 cuadros|se deshace||5 cuadros|||5 cuadros|||8 cuadros|en blanco||64 cuadros|
+L 0xC046 borra_en_rojo Borra la pantalla, para escribir en rojo
+= c046 ||tinta 2: rojo|
+L 0xC051 zx_borra Resto del Spectrum: borraba la pantalla; no se usa
+L 0xC061 dibujo_bang Pinta un BANG y espera B cuadros
+= c061 |32 lineas y 8 columnas|fila 8, columna 12|||
+L 0xC06D pausa_b Espera B cuadros
+L 0xC071 copia_bang Copia a la pantalla
+L 0xC074 zx_copia Resto del Spectrum: copiaba a la pantalla; no se usa
+L 0xC085 zx_fila_abajo Resto del Spectrum: la fila de casillas de debajo
+D 0xC093 0xC0A0 hueco_8 "jp 0xEA90" y restos
+D 0xC0A0 0xC2E0 letras Las letras de 8 x 16: de la A a la Z, del 1 al 9 y el 0
+F 0xC0A0 16
+D 0xC2E0 0xC2EE hueco_9 Ceros
+D 0xC2EE 0xC300 resto_codigo Un trozo de una version anterior de otra rutina: ld a,(0xC8FD) / ld l,a / ld h,0 / ld de,0xC2DF... No se llega
+B 0xC300 La pantalla de juego se monta con catorce dibujos.
+L 0xC300 monta_pantalla Pinta la pantalla de juego, sin las puertas
+= c300 la rutina de copiar|||||||||arriba a la izquierda
+L 0xC3B7 copia_pieza Copia una pieza; la rutina la escribe 0xC306
+D 0xC3BB 0xC3C0 hueco_10 "jp 0xEA90" y ceros
+B 0xC3C0 El duelo entre fase y fase. Recibe en A los duelos ganados, y en B, C y D el tiempo que tarda en sacar cada uno de los tres. Vuelve con acarreo si
+B 0xC3C0 no quedan vidas.
+B 0xC3C0 FALLO: 0xC421 es el numero que tendria que hacer el duelo mas rapido, pero nadie lo escribe: A llega hasta 0xC422 y ahi falta guardarlo. Los duelos
+B 0xC3C0 van siempre a la velocidad del primero.
+L 0xC3C0 duelo Hace el duelo y devuelve los duelos ganados
+= c3c9 32 cuadros||||||con mas de 5, nada
+L 0xC3DD prepara_duelo Copia la tabla de saltos y va a la pantalla del duelo
+D 0xC3EA 0xC41D fichas_duelo Las fichas de los tres duelistas, de 17 bytes: disparado, tarda en sacar, tarda en disparar, numero, donde van sus puntos, puntos, en pie, en que esta, las tres figuras y pausas
+F 0xC3EA 17
+D 0xC41D 0xC421 t_puntos_duelo Texto: 700; la primera cifra se cambia
+D 0xC421 0xC422 duelos_ganados Los duelos ganados: siempre 0
+L 0xC422 empieza_duelo Pinta el duelo y hace la cuenta atras
+= c422 A trae los duelos ganados, y aqui se pierden|las fichas de trabajo|tres de 17 bytes|||||||||||||nadie herido, ni disparo malo, ni vida extra||||||||nunca pasa de 1|con 32 duelos, el minimo||||32 menos los duelos
+L 0xC460 resta_duelos Quita una lectura por duelo ganado
+L 0xC463 pantalla_duelo Borra la pantalla y pone el fondo
+c472 se salta los colores del Spectrum
+L 0xC474 zx_colores_duelo Resto del Spectrum: los colores del duelo; no se usa
+L 0xC48F cuenta_atras Pinta a los tres y cuenta de 5 a 1
+c4c5 el "5"
+L 0xC4C7 una_cifra Una cifra, 49 cuadros
+L 0xC4E3 mira_disparos Mira si se ha disparado a alguno de los tres
+L 0xC4F9 paso_duelo Un paso del duelo
+c4f9 31 lecturas del mando
+c529 los tres han acabado
+D 0xC52E 0xC530 lecturas Lecturas del mando en cada paso; la escribe 0xC463
+B 0xC530 El disparo vale una vez: hay que soltar, o tirar a otro, para volver a tirar al mismo.
+L 0xC530 mira_un_duelista Mira si se dispara al duelista de IX
+L 0xC543 tira_derecha A = 3 si se tira a la derecha
+L 0xC550 tira_izquierda A = 1 si se tira a la izquierda
+L 0xC55D tira_centro A = 2 si se tira al centro
+L 0xC56B apunta_disparo Apunta el disparo si es para este duelista
+c578 sigue pulsado
+L 0xC583 y_suena El disparo del centro, sin perder IX
+B 0xC58B En que esta un duelista (IX+9): 1, quieto; 2, sacando; 3, se le puede dar; 4, por el aire; 5, en el suelo.
+L 0xC58B mueve_duelista Un paso de un duelista
+L 0xC5A1 quieto Quieto: si se le tira ahora, el disparo es malo
+c5a1 disparo antes de tiempo
+B 0xC5B5 Aqui no se mira el disparo, pero queda apuntado en la ficha y 0xC5BD lo encuentra en su primer paso: tirar mientras saca da siempre lo maximo,
+B 0xC5B5 la vida extra o 900 puntos.
+L 0xC5B5 sacando Sacando: diez pasos
+L 0xC5BD puede_darle Con la pistola en la mano: 18 pasos para darle
+L 0xC5CF volando Por el aire
+L 0xC5DD cayendo En el suelo
+c5e6 y no cuenta mas
+L 0xC5EB si_disparan Si le han disparado, no vuelve: sigue en HL
+c5f4 quita la vuelta
+B 0xC5F6 Los puntos son 100 por cada dos pasos que le quedaran para disparar, sin pasar de 900 y siempre en centenas impares. Si no habia gastado ni uno de los
+B 0xC5F6 18 y quedan menos de cinco vidas, en vez de puntos da una vida; una por duelo.
+L 0xC5F6 le_da Le ha dado: puntos o vida extra
+L 0xC607 da_puntos Suma los puntos y los escribe
+D 0xC622 0xC628 t_extra Texto: EXTRA
+L 0xC628 vida_extra Da la vida, si no la ha dado ya
+= c628 ||900 puntos||||cinco vidas?|900 puntos|||una columna antes
+D 0xC64D 0xC655 t_puntos Texto: PUNTOS
+D 0xC655 0xC65B t_vidas Texto: VIDAS
+D 0xC65B 0xC661 t_cinco_blancos Texto: cinco espacios
+L 0xC661 pinta_duelista Pinta la figura A donde esta el duelista
+L 0xC67F tiempo_de_sacar Pone el tiempo que tarda en sacar, de 64 a 127
+L 0xC687 pierde_vida El BANG, y una vida menos
+B 0xC690 El final: primero cuenta el disparo antes de tiempo, luego si le han dado, luego la vida extra.
+L 0xC690 fin_duelo Quita o da vidas
+L 0xC6A7 escribe_vidas Escribe el rotulo de las vidas
+L 0xC6B1 parpadea_vidas Ocho parpadeos de VIDAS y una vida mas
+c6d0 una mas
+L 0xC6D3 escribe_cifra Escribe la cifra de la cuenta atras
+D 0xC6E0 0xC6E2 t_cifra Texto: la cifra de la cuenta atras
+D 0xC6E2 0xC6E5 marcas_duelo Le han dado, disparo antes de tiempo y vida extra
+L 0xC6E5 disparo_malo Ha tirado antes de tiempo: el duelista cae, pero costara una vida
+L 0xC6F0 quita_vida Ocho parpadeos de las vidas y una menos
+D 0xC712 0xC720 hueco_11 "jp 0xEA90" y ceros
+B 0xC720 Al acabar la fase 18 sale la estrella, una sola vez por partida.
+L 0xC720 estrella Pinta la estrella de sheriff
+c726 tinta 6: amarillo
+L 0xC72D zx_colores Resto del Spectrum; no se usa
+D 0xC765 0xC784 t_estrella_1 Texto: ESTA ESTRELLA TE ACREDITA COMO
+D 0xC784 0xC7A3 t_estrella_2 Texto: SHERIFF HONORARIO DE SOFT CITY
+D 0xC7A3 0xC7C0 t_estrella_3 Texto: AHORA CUMPLE CON TU DEBER, con tres espacios detras
+L 0xC7C0 menu_y_partida El menu, la partida y la tabla de puntuaciones
+L 0xC7E5 juega Una partida; vuelve cuando no quedan vidas
+B 0xC878 Las nueve fases del dia 1. Cada una pone quien puede salir, quita 64 a la espera de cada vuelta y se juega.
+L 0xC878 fase_1 Fase 1
+= c878 los dos clientes, el bandolero y el de los sombreros||||fase 2: tambien el pistolero del bigote
+L 0xC88F fase_3 Fase 3 y las siguientes
+= c88f tambien el bandolero grande|||||fase 4: tambien el del traje|||||fase 5: el pistolero de negro
+L 0xC8B6 fase_6 Fase 6 y las siguientes
+= c8b6 el pistolero flaco|||||fase 7: el pistolero alto|||||fase 8|||otros colores en las puertas|||fase 9|||y otros
+B 0xC8F0 De aqui en adelante cada vuelta es un dia de nueve fases, todas con el reparto de la fase 7: siete con los colores normales y dos con los otros.
+L 0xC8F0 dia_siguiente Otro dia de nueve fases
+= c8f0 |DIA + 1|siete fases
+L 0xC941 mas_rapido Quita 64 a la espera de cada vuelta, sin bajar de 64
+B 0xC959 Los colores de la puerta segun esta abierta, de siete casillas: un poco, medio y del todo.
+L 0xC959 colores_1 El hueco cian, los de las fases normales
+L 0xC95E colores_2 El hueco azul, los de la fase 8
+L 0xC963 colores_3 El hueco negro, los de la fase 9
+L 0xC966 pon_colores Copia los 24 colores
+D 0xC96F 0xC987 puertas_1 Colores de las puertas de las fases normales: poco, medio y del todo abierta
+F 0xC96F 8
+D 0xC987 0xC99F puertas_2 Colores de la fase 8
+F 0xC987 8
+D 0xC99F 0xC9B7 puertas_3 Colores de la fase 9
+F 0xC99F 8
+L 0xC9B7 prepara_fase Vacia las casillas del dinero, pasa de fase y la ensenia
+c9b7 las puertas 1, 2 y 3
+L 0xC9D0 borra Borra la pantalla
+L 0xC9D3 zx_borra_2 Resto del Spectrum; no se usa
+L 0xC9DD rotulo_fase Suma uno a la fase y la escribe
+L 0xC9FB rotulo_dia_n Suma uno al dia y lo escribe
+L 0xCA19 cuenta_y_escribe Suma uno a la cuenta de HL y escribe el rotulo
+D 0xCA4A 0xCA4E cuentas La fase y el dia: unidades y decenas de cada uno
+D 0xCA4E 0xCA53 t_fase Texto: FASE
+D 0xCA53 0xCA58 t_dia Texto: DIA
+D 0xCA58 0xCA5C numeros El dia y la fase, en letras
+D 0xCA5C 0xCA64 t_rotulo El rotulo que se escribe: DIA o FASE y su numero
+L 0xCA64 ensenia_dia Borra y escribe DIA y su numero
+L 0xCA6C cuentas_a_cero Pone a cero la fase y el dia
+D 0xCA80 0xCA81 fase_acabada Distinto de 0 cuando las doce puertas tienen dinero
+B 0xCA81 Una fase: las doce puertas, el parpadeo de las bolsas y el duelo.
+L 0xCA81 una_fase Juega una fase y su duelo; con acarreo, no quedan vidas
+L 0xCAB9 llena_dinero Pone las doce casillas del dinero a A y las pinta
+L 0xCAC8 juega_fase Ensenia la fase y abre el banco
+L 0xCACB sigue_fase Sigue la fase: aqui se vuelve tras perder una vida, con el dinero que ya habia
+L 0xCAD4 pinta_fase Pinta la pantalla de juego entera
+B 0xCAE7 La vuelta de la partida. Al empezar hay tres cosas que en el MSX no pasan nunca: donde cabia un in a,(0xFE), que lee el teclado del Spectrum
+B 0xCAE7 (0xDB, 0xFE), hay un ld a,0xFF (0x3E, 0xFF), o sea, ninguna tecla pulsada. Son el abandono, un truco (0xFD80) y la pausa.
+L 0xCAE7 vuelta Una vuelta de la partida
+= cae7 la fila de SPACE en el Spectrum|siempre 0xFF|SPACE||la fila de CAPS SHIFT|siempre 0xFF|CAPS SHIFT||las dos|
+L 0xCAFB pausa La pausa del Spectrum; no entra nunca
+= cafb la fila de CAPS SHIFT a V|siempre 0xFF|Z|
+= cb03 ||hasta que se pulse X|
+L 0xCB0B vuelta_mando Lee el mando y espera
+cb35 aqui vuelve la rutina
+L 0xCB3F puerta_2 La puerta del centro
+L 0xCB61 puerta_3 La puerta de la derecha
+L 0xCB83 fin_vuelta Mira como ha acabado la vuelta
+L 0xCBA0 llega_dinero La musiquilla del dinero y su casilla
+L 0xCBA6 limpia_hueco Pone a cero 0x5B00-0x5BFF
+B 0xCBB4 La tabla de saltos que las demas piezas se copian a 0x5B80.
+D 0xCBB4 0xCBC6 tabla_saltos jp escribe; jp pinta_vidas; direccion de las vidas; ld hl,(0xCE12) y jp (hl), leer el mando; jp suma_puntos; jp dir_figura; jp copia
+L 0xCBC6 salto_copia Salto a la copia a la pantalla
+D 0xCBC9 0xCBCF tabla_saltos_2 jp copia_xor; jp pinta_puntos
+D 0xCBCF 0xCBD2 duelos_y_color Los duelos ganados, y el color del texto que se escribe
+B 0xCBD2 HL = texto acabado en 0xFF; DE = direccion de la pantalla del Spectrum; C = color. Solo hay letras, numeros y espacio.
+L 0xCBD2 escribe Escribe un texto
+L 0xCBFC una_letra Escribe una letra
+L 0xCC27 zx_pone_color Resto del Spectrum; no se usa
+L 0xCC2B dir_zx_color Pasa HL de la pantalla del Spectrum a sus colores
+D 0xCC38 0xCC3A rutina_de_copia La direccion de 0xD5E6, para 0xC300
+L 0xCC3A pinta_banco Pinta la pantalla y las tres puertas cerradas
+D 0xCC59 0xCC5A vidas Las vidas
+L 0xCC5A pinta_vidas Pinta las vidas
+cc5a cinco sitios
+cc60 en blanco
+cc72 mas de cinco no caben
+L 0xCC77 otra_vida Un muneco
+L 0xCC81 muneco Pinta el muneco de una vida
+L 0xCC84 trozo_vida Pinta 24 x 16 puntos
+D 0xCC8D 0xCC99 dinero Las doce puertas: 1, ya ha entrado dinero
+D 0xCC99 0xCC9B dinero_pasado Dos mas: la 13 y la 14 son la 1 y la 2
+B 0xCC9B Suma el dinero de las tres puertas que se ven a las doce casillas de arriba, y mira si estan todas.
+L 0xCC9B marca_dinero Apunta el dinero y pinta las doce casillas
+= cc9b la primera puerta que se ve|||||la izquierda
+ccc2 la 13 es la 1
+ccc9 la 14 es la 2
+ccdb doce puertas
+L 0xCCE5 una_casilla Pinta la casilla del dinero A
+L 0xCCFB doce_casillas Pinta las doce casillas, seis a cada lado
+L 0xCD1B mata_inocente Ha disparado a un inocente: parpadea una vida y la pierde
+cd42 quedan
+cd45 no quedan
+L 0xCD47 muere Le han dado, o le ha estallado la bomba
+cd4c la bomba
+cd56 las tres puertas, sin rutina
+cd5f quedan
+cd62 no quedan
+L 0xCD64 espera_b Espera B cuadros
+L 0xCD68 cierra_puertas Deja las tres puertas sin rutina
+L 0xCD7E zx_escribe Resto del Spectrum: escribia con la ROM; no se usa
+D 0xCD86 0xCD8C puntos Los puntos, seis cifras, la primera la de las unidades
+D 0xCD8C 0xCD90 t_amor La palabra AMOR, en letras. No la escribe nadie; al empezar la partida la A se pone a cero
+L 0xCD90 pinta_puntos Escribe los puntos
+= cd98 ||||||el 0 va detras del 9|las cifras empiezan en la letra 0x24|
+L 0xCDAE dibujo_letra Pinta la letra numero A
+B 0xCDC3 Los puntos no se suman donde se ganan: cada puerta los deja en su ficha y aqui se recogen, una vez por vuelta.
+L 0xCDC3 suma_todo Suma los puntos de las tres puertas
+L 0xCDDC suma_puntos Suma las decenas y las centenas de la ficha IX
+L 0xCDF7 suma_cifra Suma B a una cifra y lleva a las siguientes
+L 0xCE08 con_llevada Una cifra; B = lo que se lleva
+D 0xCE12 0xCE14 rutina_mando Que lee: 0xD39B, el teclado, o 0xD392, el mando
+D 0xCE14 0xCE1A rutinas_puertas Lo que esta haciendo cada una de las tres puertas; 0, cerrada
+F 0xCE14 w1
+D 0xCE1A 0xCE21 marcas_puertas La puerta que se mira, cada cuanto se cuenta la espera, la espera de cada vuelta, la cuenta y quien puede salir
+B 0xCE21 Puerta cerrada: de 8 a 15 o de 24 a 31 cuentas para abrirse, al azar, y una cuenta cada tres veces que se mira una puerta cerrada, sea la que sea.
+L 0xCE21 toca_abrir Cuenta la espera y, si acaba, elige quien sale
+= ce34 al azar||bit 3 siempre a 1: de 8 a 15 o de 24 a 31||la rutina de la fase|
+B 0xCE42 Quien sale. Cada fase prueba con el suyo y, si no le toca, pasa la eleccion a la fase anterior.
+L 0xCE42 elige_fase_1 Fase 1, a partes iguales: bandolero, sombreros, mujer u hombre
+= ce42 ||bandolero||el de los sombreros||la mujer||el hombre
+L 0xCE55 elige_fase_4 Fase 4: uno de cada cuatro, el del traje
+L 0xCE5F elige_fase_3 Fase 3: uno de cada ocho, el bandolero grande
+L 0xCE6F elige_fase_2 Fase 2: uno de cada ocho, el pistolero del bigote
+L 0xCE7E elige_fase_5 Fase 5: uno de cada ocho, el pistolero de negro
+L 0xCE8D elige_fase_6 Fase 6: uno de cada ocho, el pistolero flaco
+L 0xCE9C elige_fase_7 Fase 7 y siguientes: uno de cada dieciseis, el pistolero alto
+L 0xCEA9 sale_pistolero Apunta sus dos juegos de tiempos
+B 0xCEB8 Poner a alguien en una puerta: su rutina en el hueco de la puerta y sus tiempos en la ficha.
+L 0xCEB8 sale_bandolero Sale el bandolero
+= ceb8 su rutina||||||sus tiempos|||||la ficha es nueva: que no la pise la de antes
+L 0xCED8 dan_bandolero Le han dado al bandolero: 100 puntos
+ced8 su rutina al caer
+cef7 100 puntos
+L 0xCEFC sale_sombreros Sale el de los sombreros
+= cf05 al azar|mitad y mitad||la bolsa||la bomba
+cf1c a los disparos
+L 0xCF2B sale_hombre Sale el hombre
+= cf37 al azar|parece uno de cada cuatro, y es uno de cada dos: ver 0xD8B0||nadie detras||un bandolero detras
+L 0xCF5E sale_mujer Sale la mujer
+= cf6a al azar|parece uno de cada cuatro, y no sale nunca: ver 0xD8B0||nadie detras||un bandolero detras
+L 0xCF91 dan_cliente Le han dado a un cliente
+cfa3 desde el septimo byte de la ficha
+L 0xCFB7 sale_traje Sale el del traje
+cfc3 nadie: trae dinero
+cfc6 al azar
+cfc8 mitad y mitad
+cfcd saca la pistola
+L 0xCFDD dan_traje_quieto Le han dado al del traje sin pistola: costara una vida
+cfdd era inocente
+L 0xCFE2 dan_traje Le han dado al del traje: 250 puntos si habia sacado
+cff7 desde el segundo byte
+= d006 200|y 50||si habia sacado|era inocente: nada
+L 0xD019 pon_pistolero Pone al pistolero en la puerta
+L 0xD037 dan_pistolero_quieto Le han dado al pistolero antes de sacar: costara una vida
+d03f antes de tiempo
+L 0xD040 dan_pistolero Le han dado al pistolero: 200 puntos si habia sacado
+= d069 200||si habia sacado|antes de tiempo: nada
+D 0xD076 0xD07D tiempos_bandolero El bandolero: estado; 8, 8 y 8 pasos para abrirse; 96 hasta que dispara
+D 0xD07D 0xD084 tiempos_bandolero_cae Al caer: cinco pausas de 11
+D 0xD084 0xD08D tiempos_sombreros El de los sombreros: bomba o no; figura; estado; 8, 8 y 8; se queda 128; 8 y 8 para cerrarse
+D 0xD08D 0xD09C tiempos_mujer La mujer: cinco figuras; si le sale un bandolero; estado; 8, 8 y 8; 64 quieta; 16 asustada; 8, 8 y 8
+D 0xD09C 0xD0AB tiempos_hombre El hombre: cinco figuras; si le sale un bandolero; estado; 8, 8 y 8; 56 quieto; 12 asustado; 6, 8 y 8
+D 0xD0AB 0xD0AE tiempos_cliente_cae Un cliente al caer: estado y dos pausas de 11
+D 0xD0AE 0xD0B8 tiempos_traje El del traje: si saca; 0; estado; 8, 8 y 8; 80 quieto; 8 y 8; 128 con la pistola
+D 0xD0B8 0xD0C1 tiempos_traje_cae El del traje al caer: si era inocente; estado; pausas de 11
+B 0xD0C1 Los pistoleros, de dos en dos: al salir y al caer. Antes de tiempo; figuras quieto, sacando, cayendo y en el suelo; estado; 8, 8 y 8; pasos que tarda en
+B 0xD0C1 sacar; pasos que tarda en disparar.
+D 0xD0C1 0xD0D7 pistolero_bigote El del bigote: saca a los 64 pasos y dispara a los 64
+F 0xD0C1 11
+D 0xD0D7 0xD0ED pistolero_negro El de negro: 48 y 64
+F 0xD0D7 11
+D 0xD0ED 0xD103 pistolero_flaco El flaco: 32 y 56
+F 0xD0ED 11
+D 0xD103 0xD119 pistolero_alto El alto: 16 y 56
+F 0xD103 11
+D 0xD119 0xD12F bandolero_grande El bandolero grande: 1 y 48; sale ya con las manos en las pistolas
+F 0xD119 11
+D 0xD12F 0xD165 fichas_tiempos Las fichas de tiempos de las tres puertas, de 18 bytes
+F 0xD12F 18
+D 0xD165 0xD18F fichas_puertas Las fichas de las tres puertas, de 14 bytes: rutina, tiempos, disparo, puntos, dinero, espera y pistolero
+F 0xD165 14
+D 0xD18F 0xD192 marcas_vuelta La puerta ha cambiado de rutina; ha entrado dinero; falta por ensenar la estrella
+B 0xD192 Las nueve rutinas de una puerta. Todas igual: copian la ficha de la puerta a su zona de trabajo, dan un paso y la devuelven, menos si en ese paso la
+B 0xD192 puerta ha cambiado de rutina.
+L 0xD192 r_bandolero Un paso del bandolero
+d1aa ha cambiado?
+L 0xD1B7 r_bandolero_cae Un paso del bandolero al caer
+d1cf ha cambiado?
+L 0xD1DC r_sombreros Un paso del de los sombreros
+d1f4 ha cambiado?
+L 0xD201 r_cliente Un paso de un cliente
+d219 ha cambiado?
+L 0xD226 r_cliente_cae Un paso de un cliente al caer
+L 0xD241 r_traje Un paso del del traje
+d258 ha cambiado?
+L 0xD265 r_traje_cae Un paso del del traje al caer
+d27c ha cambiado?
+L 0xD289 r_pistolero Un paso de un pistolero
+d2a0 ha cambiado?
+L 0xD2AD r_pistolero_cae Un paso de un pistolero al caer
+d2c4 ha cambiado?
+B 0xD2CF Lo leido, en A: bit 4, disparo; bit 0, derecha; bit 1, izquierda. Disparo solo es al centro; sin disparo, los lados corren las puertas. Una puerta no
+B 0xD2CF repite disparo hasta que se suelta o se tira a otra.
+L 0xD2CF lee_y_dispara Lee el mando y hace el disparo
+d2d2 a la vuelta
+L 0xD2D7 que_se_pulsa Mira si dispara o se mueve
+d2e4 disparo
+d2e8 se ha soltado
+d2f3 a la derecha
+d2f8 a la izquierda
+D 0xD2FE 0xD307 marcas_mando Como acaba el paso, a que puerta se ha tirado, hacia donde se mueve y que disparos siguen pulsados
+L 0xD307 dispara Un disparo
+d323 la puerta 2
+d32c cada disparo mueve el azar
+d331 el fogonazo
+d335 y se deshace
+L 0xD33B dispara_derecha Un disparo a la derecha
+d347 la puerta 3
+d350 el azar, al doble
+L 0xD360 dispara_izquierda Un disparo a la izquierda
+d36c la puerta 1
+d375 el azar, al doble
+L 0xD386 mueve_derecha Pide correr las puertas a la derecha
+L 0xD38C mueve_izquierda Pide correr las puertas a la izquierda
+L 0xD392 mando Lee el mando
+L 0xD395 zx_mando Resto del Spectrum: leia su mando; no se usa
+B 0xD39B Con el teclado no hay que apuntar: 1, 2 y 3 tiran a cada puerta.
+L 0xD39B teclado Lee las teclas
+= d39b ||el 1||disparo a la izquierda|
+= d3a6 el 2||disparo al centro|
+= d3ad el 3||disparo a la derecha|
+L 0xD3B4 fogonazo Pinta y borra el fogonazo
+L 0xD3CB fogonazo_2 Pinta y borra el fogonazo deshecho
+L 0xD3E2 mover Mira O y P o las flechas
+d3e7 bit 0, derecha; bit 1, izquierda
+B 0xD3EA Solo se puede correr si las tres puertas estan cerradas. Entonces la vuelta se queda aqui 1.024 lecturas del mando.
+L 0xD3EA si_todas_cerradas Vuelve solo si las tres puertas estan cerradas
+L 0xD407 fase_completa Con acarreo, las doce puertas tienen dinero
+L 0xD411 corre_puertas Deja correr las puertas
+L 0xD42D una_a_la_derecha Corre una puerta a la derecha
+d43d la 13 es la 1
+L 0xD43F apunta_puerta Pinta los numeros y apunta la puerta
+L 0xD449 una_a_la_izquierda Corre una puerta a la izquierda
+d458 la 0 es la 12
+D 0xD45C 0xD45E puerta_vista La primera de las tres que se ven, y la siguiente
+L 0xD45E marca_vistas Enciende las casillas de las tres puertas que se ven
+= d45e |papel 7: apagadas|||papel 7 y tinta 2: encendidas
+L 0xD46B tres_casillas Cambia el color de tres casillas seguidas
+L 0xD47B a_la_1 Detras de la 12 va la 1
+L 0xD47E color_del_numero Cambia el color de una casilla
+D 0xD48E 0xD49E ficha_cliente La zona de trabajo de un cliente
+B 0xD49E Un cliente: se abre en tres pasos (1 a 3), espera quieto (4) y, si viene solo, deja el dinero y la puerta se cierra (7 y 8). Si le sale un bandolero,
+B 0xD49E levanta las manos (5), asoma el bandolero detras (6) y ocupa su sitio.
+L 0xD49E mueve_cliente Un paso de un cliente
+L 0xD4BD cliente_1 Se abre un poco
+L 0xD4CD cliente_2 Se abre mas
+L 0xD4DD cliente_3 Se abre del todo
+L 0xD4ED cliente_4 Quieto
+d4ed si le disparan
+d4fe viene solo
+d506 50 puntos
+d50f ha entrado dinero
+L 0xD516 cliente_asustado Levanta las manos
+L 0xD524 cliente_5 Con las manos en alto
+d524 si le disparan
+L 0xD540 cliente_6 El bandolero ocupa su sitio
+d54e ya con la puerta abierta
+d553 4 pasos y abierta del todo
+L 0xD559 cliente_7 Se va cerrando
+L 0xD56C cliente_8 Se cierra
+B 0xD57B Un cliente muerto: 11 pasos y se pierde una vida.
+L 0xD57B mueve_cliente_cae Un paso de un cliente al caer
+d59a una vida menos
+d59f la puerta, cerrada
+B 0xD5A3 Mira si el disparo de este paso es para la puerta que se esta moviendo. Si lo es, no vuelve: salta a DE.
+L 0xD5A3 si_le_tiran Salta a DE si han disparado a esta puerta
+d5ad quita la vuelta
+L 0xD5B0 dir_figura DE = donde esta la figura A
+d5b0 A x 528
+L 0xD5CA pinta_figura Pinta la figura A en su puerta
+L 0xD5E6 copia Copia un dibujo a la pantalla
+L 0xD5E9 zx_copia_2 Resto del Spectrum: copiaba a la pantalla; no se usa
+L 0xD5FA copia_xor Copia un dibujo con XOR
+L 0xD5FD zx_copia_xor Resto del Spectrum: lo mismo con XOR; no se usa
+L 0xD610 zx_fila_abajo_2 Resto del Spectrum: la fila de casillas de debajo
+B 0xD61E La puerta se pinta en tres fases: poco abierta tapa cinco de las siete columnas; medio abierta, tres; abierta, una.
+L 0xD61E monta_poco Pone la puerta poco abierta encima de la figura A
+= d61e |||a partir de la tercera columna|88 lineas
+= d62c |cinco columnas
+L 0xD638 monta_medio Pone la puerta medio abierta encima de la figura A
+= d638 |||a partir de la quinta columna|88 lineas
+= d646 |tres columnas
+L 0xD654 figura_al_hueco Copia la figura a la zona de montar
+= d654 |88 lineas
+= d659 |seis columnas||la septima, la de la puerta
+L 0xD664 pinta_cerrada Pinta la puerta cerrada
+L 0xD66D pinta_puerta Pinta lo de DE en la puerta que toca
+= d66d |fila 4, columna 2|||columna 13|||columna 24|
+L 0xD684 color_puerta Pone los colores de la puerta que toca
+= d684 ||izquierda|||centro|||derecha
+d697 11 filas de casillas
+L 0xD6AB zx_colores_puerta Resto del Spectrum; no se usa
+D 0xD6B1 0xD6B9 colores_cerrada Los colores de la puerta cerrada
+D 0xD6B9 0xD6D1 colores_puertas Los colores de la puerta poco abierta, medio abierta y abierta; los cambia 0xC966
+F 0xD6B9 8
+L 0xD6D1 pinta_poco Pinta la puerta poco abierta con la figura A
+L 0xD6DF pinta_medio Pinta la puerta medio abierta con la figura A
+L 0xD6ED pinta_abierta Pinta la puerta abierta con la figura A
+L 0xD714 zx_resto Resto: no se llega
+L 0xD717 pinta_7 Pinta 88 lineas de 7 columnas
+D 0xD71E 0xD725 ficha_bandolero La zona de trabajo del bandolero
+B 0xD725 El bandolero: hay que darle antes de 96 pasos. Vale en cuanto la puerta esta abierta del todo.
+L 0xD725 mueve_bandolero Un paso del bandolero
+L 0xD734 bandolero_1 Se abre un poco
+d73d A = 0, la figura 0
+L 0xD741 bandolero_2 Se abre mas
+L 0xD74E bandolero_3 Se abre del todo
+L 0xD75B bandolero_4 Espera y dispara
+d75b si le disparan
+d76a le da al jugador
+L 0xD771 mueve_bandolero_cae Un paso del bandolero al caer
+L 0xD783 cae_1 Por el aire
+d785 figura 1
+L 0xD789 cae_2 En el suelo
+L 0xD798 cae_3 Se va cerrando
+L 0xD7A7 cae_4 Se cierra mas
+L 0xD7B6 cae_5 Cerrada
+D 0xD7C5 0xD7CE ficha_sombreros La zona de trabajo del de los sombreros
+B 0xD7CE El de los sombreros no dispara. Se queda 128 pasos y se va; a base de tiros se le quitan los sombreros.
+L 0xD7CE mueve_sombreros Un paso del de los sombreros
+L 0xD7E3 sombreros_1 Se abre un poco
+L 0xD7F2 sombreros_2 Se abre mas
+L 0xD801 sombreros_3 Se abre del todo
+L 0xD810 sombreros_4 Espera los tiros
+d810 lo que toca si le disparan
+L 0xD82C sombreros_5 Se va cerrando
+L 0xD83C sombreros_6 Se cierra
+L 0xD84B tiro_bolsa Le quitan la bolsa: 150 puntos y el dinero
+= d84b 50|100||ha entrado dinero||cierra la puerta
+L 0xD85D tiro_bomba Le da a la bomba: estalla
+L 0xD863 tiro_sombrero Le quita un sombrero: 10 puntos
+= d863 |||10 puntos|solo queda uno
+d87d la bolsa, en la cabeza
+d885 el tiro siguiente
+d88f la bomba, en la cabeza
+d897 el tiro siguiente
+L 0xD8A1 suelta_puerta Deja la puerta sin rutina
+D 0xD8AC 0xD8B0 semilla La semilla de 16 bits, la cuenta de numeros y lo que se suma
+B 0xD8B0 El azar: semilla = (semilla + 1) x 21 - 1; una vez de cada 256, x 7. Devuelve el byte bajo mas un contador.
+B 0xD8B0 Los dos bits bajos no son azar: 21 y 7 dejan la cuenta en su sitio y el contador suma uno, asi que cada numero vale uno mas que el anterior (de 0 a 3).
+B 0xD8B0 La mujer sale con un 2 y la pregunta siguiente (0xCF6D) mira el bit 0 de un 3: nunca es 0 y nunca la asaltan, salvo que una interrupcion cambie la
+B 0xD8B0 semilla entre las dos llamadas. El hombre sale con un 3, la suya (0xCF3A) mira el bit 1 de un 0, y solo decide el bit 7: la mitad de las veces.
+L 0xD8B0 numero_al_azar A = un numero al azar
+d8d7 x 7 o x 21
+D 0xD8E5 0xD8EF ficha_traje La zona de trabajo del del traje
+B 0xD8EF El del traje: trae dinero, o a los 80 pasos saca una pistola y dispara a los 128. Matarlo antes de que la saque cuesta una vida.
+L 0xD8EF mueve_traje Un paso del del traje
+L 0xD907 traje_1 Se abre un poco
+L 0xD916 traje_2 Se abre mas
+L 0xD925 traje_3 Se abre del todo
+L 0xD934 traje_4 Quieto, con la bolsa
+d934 si le disparan
+d943 deja el dinero
+d94b saca la pistola
+L 0xD951 traje_paga Deja el dinero: 50 puntos
+L 0xD963 traje_5 Se va cerrando
+L 0xD972 traje_6 Se cierra
+L 0xD981 traje_7 Con la pistola en la mano
+d981 si le disparan
+d990 le da al jugador
+L 0xD997 mueve_traje_cae Un paso del del traje al caer
+L 0xD9A9 traje_cae_1 Por el aire
+L 0xD9B8 traje_cae_2 En el suelo
+d9cc una vida menos
+L 0xD9D3 traje_cae_3 Se va cerrando
+L 0xD9E2 traje_cae_4 Se cierra mas
+L 0xD9F1 traje_cae_5 Cerrada, y el dinero se queda: 50 puntos
+D 0xDA0C 0xDA17 ficha_pistolero La zona de trabajo de un pistolero
+B 0xDA17 Un pistolero: hay que esperar a que saque. Darle antes cuesta una vida; tarde, dispara el.
+L 0xDA17 mueve_pistolero Un paso de un pistolero
+L 0xDA29 pistolero_1 Se abre un poco
+L 0xDA39 pistolero_2 Se abre mas
+L 0xDA49 pistolero_3 Se abre del todo
+L 0xDA59 pistolero_4 Quieto
+da59 si le disparan ahora
+L 0xDA6F pistolero_5 Con la pistola en la mano
+da6f si le disparan
+da7e le da al jugador
+L 0xDA85 mueve_pistolero_cae Un paso de un pistolero al caer
+L 0xDA97 pistolero_cae_1 Por el aire
+L 0xDAA7 pistolero_cae_2 En el suelo
+dabc una vida menos
+L 0xDAC0 pistolero_cae_3 Se va cerrando
+L 0xDAD0 pistolero_cae_4 Se cierra mas
+L 0xDAE0 pistolero_cae_5 Cerrada
+D 0xDAEF 0xDFA0 hueco_12 "jp 0xEA90", restos de la pila del Spectrum y ceros
+D 0xDFA0 0xE000 p_caja_izq La pantalla de juego: lo de arriba a la izquierda, 8 lineas de 12 bytes
+F 0xDFA0 12
+D 0xE000 0xE060 p_caja_der Lo de arriba a la derecha, 8 lineas de 12 bytes
+F 0xE000 12
+D 0xE060 0xE0C0 p_centro Lo de arriba en el centro, 24 lineas de 4 bytes
+F 0xE060 4
+D 0xE0C0 0xE1C0 p_dintel El dintel, 8 lineas de 32 bytes
+F 0xE0C0 32
+D 0xE1C0 0xE270 p_borde_izq La pared de la izquierda, 88 lineas de 2 bytes
+F 0xE1C0 2
+D 0xE270 0xE3D0 p_entre_puertas La pared entre puerta y puerta, 88 lineas de 4 bytes; sale dos veces
+F 0xE270 4
+D 0xE3D0 0xE428 p_borde_der La pared de la derecha, 88 lineas de 1 byte
+F 0xE3D0 8
+D 0xE428 0xE528 p_zocalo El zocalo, 8 lineas de 32 bytes
+F 0xE428 32
+D 0xE528 0xE928 p_suelo El suelo, 32 lineas de 32 bytes
+F 0xE528 32
+D 0xE928 0xE988 p_abajo_izq Lo de debajo a la izquierda, 16 lineas de 6 bytes
+F 0xE928 6
+D 0xE988 0xE9B2 p_sin_uso Siete lineas de 6 bytes que no se copian
+F 0xE988 6
+D 0xE9B2 0xEA12 p_abajo_der Lo de debajo a la derecha, 16 lineas de 6 bytes (la rutina pide 22, y las casillas son de 8)
+F 0xE9B2 6
+D 0xEA12 0xEA90 p_resto Lo que falta de esas 22 lineas, y ceros
+F 0xEA12 6
+D 0xEA90 0xECF8 zona_montar Donde se monta la puerta medio abierta con quien asoma: 88 lineas de 7 bytes. En la cinta trae la ultima que se monto
+F 0xEA90 7
+D 0xECF8 0xED00 hueco_13 Ceros
+D 0xED00 0xF000 colores_zx Los colores de la pantalla de juego en el Spectrum: 24 filas de 32. Se copian a 0x5800 y en el MSX no se ven
+F 0xED00 32
+D 0xF000 0xF600 bang Seis dibujos del BANG, de 32 lineas de 8 bytes
+F 0xF000 8
+D 0xF600 0xF880 dibujo_estrella La estrella de sheriff: 80 lineas de 8 bytes
+F 0xF600 8
+B 0xF880 La bomba: 12 parpadeos. En el Spectrum llenaba de colores las puertas; en el MSX eso cae en la RAM y solo se ve cambiar el borde.
+L 0xF880 explosion La bomba: parpadea el borde
+f880 12 parpadeos
+L 0xF894 parpadeo Un parpadeo: negro cuatro cuadros, blanco tres
+f8a3 tinta 7: blanco
+f8ad deja B = 3
+L 0xF8B2 llena_colores_zx Llena 480 colores del Spectrum; no se ven
+D 0xF8BF 0xF900 hueco_14 Ceros
+D 0xF900 0xF960 dolar El dolar, en tres sitios, de 16 lineas de 2 bytes: entero, saliendo por abajo y entrando por arriba
+F 0xF900 2
+B 0xF960 El dinero: el dolar cae por el hueco de arriba, en el centro,, con cuatro notas de zumbador.
+L 0xF960 musiquilla El dolar y sus cuatro notas
+L 0xF9C3 pinta_dolar Pinta 16 x 16 puntos en el centro del dintel
+L 0xF9CE zx_copia_3 Resto del Spectrum: copiaba a la pantalla; no se usa
+L 0xF9E1 espera_1 Espera un cuadro
+D 0xF9E7 0xFA00 hueco_15 "jp 0xEA90" y ceros
+B 0xFA00 La tabla de puntuaciones. IX = los puntos, seis cifras del reves.
+L 0xFA00 puntuaciones Ensenia la tabla, y pide el nombre si la marca entra
+L 0xFA06 tabla Busca el puesto y ensenia diez marcas
+fa1e en que puesto queda
+fa26 31: no entra
+fa39 los nombres, un sitio abajo
+fa5b las marcas, un sitio abajo
+fa6d seis cifras
+= fa6f |en letras
+L 0xFAB0 no_entra La marca no entra: "ESTOS SON MUCHO MEJORES QUE TU"
+L 0xFABC desde_la_1 Desde el primer puesto
+L 0xFABD diez_marcas Escribe diez marcas seguidas
+fad0 no hay mas de 30
+L 0xFAD4 borra_todo Borra la pantalla
+L 0xFAD7 zx_borra_3 Resto del Spectrum; no se usa
+L 0xFAE2 monta_linea Monta la linea del puesto A: numero, nombre y marca
+= fae2 ||||un 1 delante|||un 2|||un 3
+L 0xFB19 dir_nombre HL = donde esta el nombre del puesto A
+B 0xFB26 Solo valen las letras y el espacio. RETURN acaba; BS borra. Llegado a 16 letras no pone mas.
+L 0xFB26 escribe_nombre Deja escribir el nombre
+fb26 donde se guarda
+fb35 RETURN
+fb38 BS
+fb3e 16 letras
+fb43 el espacio
+fb4f a mayusculas
+D 0xFB55 0xFB58 estado_nombre Por donde va el nombre, y el puesto
+L 0xFB58 borra_letra Borra la ultima letra
+fb59 la primera?
+L 0xFB62 espera_letra Espera una tecla, y pita
+fb6d 17 vueltas
+D 0xFB78 0xFB94 t_escribe Texto: ESCRIBE TU NOMBRE FORASTERO
+D 0xFB94 0xFBB5 linea_marca La linea que se escribe: puesto, nombre y marca
+D 0xFBB5 0xFBD5 t_mejores Texto: ESTOS SON MUCHO MEJORES QUE TU
+L 0xFBD5 escribe_linea Escribe una linea de la tabla dos filas mas abajo
+D 0xFBF0 0xFBF2 linea_pantalla La linea de la pantalla por la que va
+L 0xFBEA tercio_abajo El tercio siguiente
+L 0xFBF2 escribe_nombre_medio Escribe el nombre a medias en el centro
+L 0xFBFF dir_marca HL = donde esta la marca de detras del puesto A
+fbff A x 6
+B 0xFC09 Compara cifra a cifra, de la mas alta a la mas baja, desde el primer puesto.
+L 0xFC09 busca_puesto A = el puesto que le toca, o 31
+fc09 una marca antes de la primera
+= fc11 |||no cabe
+D 0xFC67 0xFD80 hueco_16 "jp 0xEA90", ceros y restos
+B 0xFD80 Un truco del Spectrum. Con SPACE y CAPS SHIFT pulsadas, 0xCAF8 llama aqui: si ademas estan A y ENTER, pone 255 vidas; si no esta la A, vuelve al menu.
+B 0xFD80 En el MSX no se llega: ver 0xCAE7. Y aqui tambien hay un ld a,0xFF donde se leia el teclado.
+L 0xFD80 truco 255 vidas o vuelta al menu
+fd9c 255 vidas
+L 0xFD9F abandona Vuelve al menu
+D 0xFDA5 0xFE00 hueco_17 "jp 0xEA90" y ceros
+B 0xFE00 El menu. 1 y 2 eligen con que se juega, N lleva a elegir la fase y 0 empieza.
+L 0xFE00 menu Pinta el menu y espera
+L 0xFE58 menu_vuelta Marca lo elegido y mira las teclas
+fe5e teclado encendido
+fe63 mando encendido
+= fe6c |||el 1||el 2|||la N|
+fe83 el 0: a jugar
+L 0xFE95 marca_menu Marca TECLADO o JOYSTICK
+L 0xFE9B zx_colores_menu Resto del Spectrum; no se usa
+L 0xFEA4 bandoleros_menu Pinta los dos bandoleros del menu
+feb9 la figura 0
+L 0xFEC3 zx_colores_figura Llenaba los colores de una figura; en el MSX no hace nada
+L 0xFECE zx_colores_filas Varias filas
+L 0xFEDA zx_colores_fila Una fila; el jp va a un ret
+L 0xFEE0 zx_resto_2 Resto: no se llega
+L 0xFEE4 texto_menu Escribe un rotulo del menu
+D 0xFEEA 0xFEF4 t_west_bank Texto: WEST BANK
+D 0xFEF4 0xFEFC t_jugar Texto: 0 JUGAR
+D 0xFEFC 0xFF06 t_teclado Texto: 1 TECLADO
+D 0xFF06 0xFF11 t_joystick Texto: 2 JOYSTICK
+D 0xFF11 0xFF19 t_nivel Texto: N NIVEL
+D 0xFF19 0xFF34 t_animagic Texto: CONVERSION POR ANIMAGIC
+D 0xFF34 0xFF55 t_copyright Texto: COPYRIGHT DINAMIC SOFTWARE 1989
+D 0xFF55 0xFF58 hueco_18 Relleno
+D 0xFF58 0xFF78 dibujos_fogonazo El fogonazo y el fogonazo deshecho, de 8 lineas de 2 bytes
+F 0xFF58 2
+D 0xFF78 0xFFB8 dibujos_casillas La casilla del dinero, vacia y con el dolar, de 16 lineas de 2 bytes
+F 0xFF78 2
+D 0xFFB8 0xFFE8 dibujo_vida El muneco de una vida, 24 lineas de 2 bytes
+F 0xFFB8 2
+D 0xFFE8 0xFFF0 resto_final Ocho bytes sueltos, detras del ultimo dibujo
+
+5d07 a 0x5D00, a esperar otra vez
+5d0b CHAN_OPEN de su ROM
+5d10 BORDER de su ROM
+5d20 con el teclado y desde la primera fase
+6388 lo que usaba el Spectrum para borrar; en el MSX, sin efecto
+6394 el ldir, quitado
+63cf la puerta 1
+63d6 la puerta 2
+63dd la puerta 3
+63ea el 1
+63ed el 2
+63f0 el 3
+63f4 por donde se empieza
+6405 por donde se empieza
+6416 por donde se empieza
+6428 cayendo
+642b y suena
+6436 en el suelo
+6457 ocho veces
+6552 la segunda parte del sonido
+6573 pulsos
+6579 el silencio
+657c vueltas
+657d otra vuelta
+c3b1 los 768 colores
+c3c3 siempre 0
+c3c6 acarreo: no le han dado
+c3c8 uno mas, que se pierde
+c3d3 resto de un tope de vidas: con 6 o mas, un nop
+c3d8 quedan vidas?
+c3d9 los duelos ganados, sin cambiar los indicadores
+c3da quedan
+c3db con acarreo: no quedan
+c42f el azar de la izquierda
+c437 el del centro
+c43f el de la derecha
+c448 las tres marcas del duelo
+c4d4 la cifra anterior
+c4d5 hasta el "1"
+c4d9 un espacio, para borrarla
+c505 lecturas que quedan
+c549 a la derecha
+c54e no
+c556 a la izquierda
+c55b no
+c563 ni a un lado ni al otro
+c568 al centro
+c570 no es este: ya puede volver a contar
+c578 el mismo disparo sigue pulsado
+c579 no cuenta otra vez
+c5bd si le disparan
+c5c7 A = 0: este ha acabado
+c5ca A = 1
+c5cb le ha dado al jugador
+c5f6 los pasos que le quedaban
+c5f9 entre dos
+c5fb 9: no habia gastado ni uno
+c605 siempre impar
+c60d en letra
+c66b el de la izquierda
+c671 el del centro
+c674 el de la derecha
+c67f de 0 a 63
+c681 y 64 mas
+c6b1 ocho veces
+c6e5 4: por el aire
+c6f4 ocho veces
+c7c0 en el Spectrum, los cuadros desde que se encendio; aqui es fijo
+c7c3 el azar
+c7c9 borraba la pantalla: le han quitado el ldir
+c7de los puntos, al reves
+c7f0 el teclado
+c7f3 1: el teclado
+c7f6 el mando
+c809 tres vidas
+c814 ninguna puerta abierta
+c820 dos espacios
+c832 ninguna puerta con dinero
+c836 borde negro; deja A = 1
+c83a 2; se pierde en 0xC422
+c846 una cuenta de cada tres
+c84b 1.280 al empezar
+c851 la estrella, por ensenar
+c862 fase 2, sin jugarlo
+c866 el siguiente que se ensenia es el 3
+c875 el siguiente es el 6
+c8f8 los que quedan
+c8fd no quedan vidas
+c90b no quedan vidas
+c912 no quedan vidas
+c919 la primera vez?
+c91a no: otro dia
+c936 hasta que se pulse una tecla
+c939 lo que leia el teclado del Spectrum, quitado
+c94a 64 menos
+c94e no ha llegado a 0
+c950 no baja de 64
+ca1b pasa de 9?
+ca20 en letra
+ca27 a cero
+ca2a y una decena mas
+ca84 no quedan vidas
+ca85 16 parpadeos
+ca89 vacias o con bolsa, por turnos
+ca9b B = 0: vacias
+caa2 el de la izquierda
+caa3 el registro R
+caa5 el del centro
+caa6 la suma de los dos
+caa7 el de la derecha
+cb0e la espera: 1.280 menos 64 por fase
+cb12 28 ciclos por cuenta, mas o menos
+cb17 mover, si las tres estan cerradas
+cb1a para borrar letras
+cb1d la puerta izquierda
+cb28 con rutina, tiene la puerta abierta
+cb2c si no, a ver si le toca abrirse
+cb35 donde vuelve la rutina
+cb39 la puerta 1
+cb57 donde vuelve la rutina
+cb5b la puerta 2
+cb79 donde vuelve la rutina
+cb7d la puerta 3
+cb86 le han dado
+cb8b ha disparado a un inocente
+cb96 ha entrado dinero?
+cb9a si
+cbd7 fin del texto
+cbda el 0
+cbde va detras del 9
+cbe7 la letra siguiente
+cbe8 la columna siguiente
+cbec sin acabar la fila
+cbef dos filas mas abajo
+cbf7 el tercio siguiente
+cbfc el espacio
+cc0e una letra
+cc12 los numeros van detras de la Z
+cc16 la A es la letra 10
+cc2c el tercio
+ccde vacia
+ccdf falta una
+cce3 A = 1: estan todas
+cce5 cada casilla son dos columnas
+ccee vacia o con el dolar?
+ccf1 con el dolar
+cd02 la primera
+cd0a seis casillas
+cd20 parpadea la ultima
+cd23 cinco veces
+cdb2 x 16
+cdfc cinco cifras mas; desde las centenas se sale una, y cae en la palabra AMOR
+ce0b pasa de 9?
+ce10 se lleva una
+ce30 una cuenta menos
+d30b a que puerta
+d30e lo leido
+d311 a la derecha
+d315 a la izquierda
+d317 al centro
+d31b sigue pulsado
+d31c los otros dos ya se pueden repetir
+d33f sigue pulsado
+d364 sigue pulsado
+d3ea las tres rutinas
+d3ee seis bytes
+d3f5 quita la vuelta
+d3f6 hay alguna abierta: vuelve a la partida
+d3f7 estan cerradas
+d3fb el azar
+d3fc 1.024 lecturas del mando
+d3ff las doce con dinero?
+d402 no: a correr puertas
+d403 si: quita dos vueltas
+d405 sin acarreo: la fase esta acabada
+d41b a la derecha
+d422 a la izquierda
+d427 lecturas que quedan
+d430 y vuelve a contar
+d44c y vuelve a contar
+d47e las seis primeras
+d485 las otras seis
+d488 dos columnas por puerta
+f969 el dibujo en blanco
+f96d entrando por arriba
+f975 7 vueltas
+f978 medio periodo: 3.320 cuentas
+f97e entero
+f986 7 vueltas
+f989 1.950
+f98f saliendo por abajo
+f997 7 vueltas
+f99a 670
+f9a0 entero
+f9a8 33 vueltas
+f9ab 521
+f9b1 saliendo por abajo
+f9ba y en blanco
+fd80 la fila de la A
+fd82 siempre 0xFF
+fd84 la A
+fd89 la fila de ENTER
+fd8b siempre 0xFF
+fd8d ENTER
+fab9 y las diez primeras
+fabe diez
+faaa cinco puestos mas arriba
+faac o desde el primero
+fb47 una letra?
+fb70 medio periodo: 192 cuentas
+fb6a ninguna
+fc13 despues de la 30
+fc1d menos que esta marca: la siguiente
+fc1f igual: mira la otra cifra
+fc21 mas: es su puesto
+fc2b menos
+fc2d igual
+fc3b menos
+fc3d igual
+fc4d menos
+fc4f igual
+fc61 mas o igual
+fa3f lo que hay de ahi al final
+fa48 un sitio abajo
+fa60 un sitio abajo
+fa62 y la nueva en su sitio
+fa80 16 espacios
+fa84 acabado en 0xFF
+d2d9 a que puerta y hacia donde
+d5a7 la que se esta moviendo
+d5aa es esta?
+d5ac no
+d8b6 una vez de cada 256
+d8b9 la semilla
+d8bf + 1
+d8c5 x 6
+d8cc + 1
+d8d5 x 7
+d8d6 x 14
+d8d8 menos 1
+d8dd el contador
+d8e0 uno mas
+d8e1 el numero

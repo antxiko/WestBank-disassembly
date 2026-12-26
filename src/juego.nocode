@@ -1,0 +1,6 @@
+0x5B00 0x5D03  # restos de la memoria del Spectrum
+0x5D42 0x6380  # lo mismo, y la tabla de puntuaciones
+0x6800 0xC000  # las figuras
+0xC096 0xC2EE  # las letras
+0xDAF2 0xF880  # piezas de la pantalla
+0xF900 0xF960  # el dolar

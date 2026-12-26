@@ -1,0 +1,120 @@
+# direccion y que guarda; lo usa tools/anota.py
+0038 el salto de la interrupcion
+0039 la direccion de la interrupcion
+2800 lo que habia en la pantalla
+5B00 el hueco para borrar letras
+5B80 la tabla de saltos
+5B86 donde estan las vidas
+5BC0 la ficha del primer duelista, o el nombre que se escribe
+5BD1 la ficha del segundo duelista
+5BE2 la ficha del tercer duelista
+5C48 el borde del Spectrum
+5C78 los cuadros del Spectrum: aqui, siempre 0x1CF0
+5CB0 1, teclado; 0, mando
+5CB1 por donde se empieza: 1, 2 o 3
+C41D la cifra de los puntos
+C421 los duelos ganados: se lee, pero nadie lo escribe
+C52E lecturas del teclado en cada paso del duelo
+C6E0 la cifra de la cuenta atras
+C6E2 1: le han dado a uno
+C6E3 distinto de 0: ha tirado antes de tiempo
+C6E4 1: vida extra
+CA4A la fase, unidades
+CA4C el dia, unidades
+CA58 el dia, en letras
+CA5A la fase, en letras
+CA5C el rotulo que toca
+CA61 el numero del rotulo
+CA62 las unidades del rotulo
+CA80 distinto de 0: las doce puertas tienen dinero
+CBCF los duelos ganados mas uno
+CBD0 el color del texto
+CC59 las vidas
+CC8D las doce casillas del dinero
+CD86 los puntos, unidades
+CD87 los puntos, decenas
+CD88 los puntos, centenas
+CD8B los puntos, la cifra mas alta
+CE12 la rutina que lee el teclado o el mando
+CE14 la rutina de la puerta izquierda
+CE16 la rutina de la puerta del centro
+CE18 la rutina de la puerta derecha
+CE1A la puerta que se mira: 1, 2 o 3
+CE1B de cuantas en cuantas vueltas baja la espera de las puertas
+CE1C la espera de cada vuelta
+CE1E la cuenta de vueltas
+CE1F quien sale: la rutina de la fase
+D165 la ficha de la puerta izquierda
+D173 la ficha de la puerta del centro
+D181 la ficha de la puerta derecha
+D18F 1: la puerta ha cambiado de rutina en este paso
+D190 1: ha entrado dinero
+D191 1: aun no se ha ensenado la estrella
+D2FE como acaba el paso: 1, le han dado; 2, ha matado a un inocente; 5, la bomba
+D300 a que puerta se ha tirado en este paso: 1, 2, 3 o ninguna
+D301 1: pasar a la puerta de la derecha
+D302 1: pasar a la puerta de la izquierda
+D303 1: el disparo al centro sigue pulsado
+D304 1: el de la derecha sigue pulsado
+D305 1: el de la izquierda sigue pulsado
+D306 lo ultimo leido con disparo
+D45C la primera de las tres puertas que se ven
+D45D la puerta a la que se va
+D48F la figura
+D490 la figura asustada
+D491 la figura con el bandolero detras
+D492 la figura al caer
+D493 la figura en el suelo
+D494 1: le sale un bandolero
+D495 en que esta
+D496 pasos: se abre un poco
+D497 pasos: se abre mas
+D498 pasos: abierta
+D499 pasos quieto
+D49A pasos asustado
+D49B pasos con el bandolero detras
+D49C pasos: se va cerrando
+D49D pasos: cerrandose
+D71E en que esta el bandolero
+D71F pasos de la primera espera
+D720 pasos de la segunda
+D721 pasos de la tercera
+D722 pasos hasta que dispara
+D7C5 1: lleva una bomba; 0, una bolsa
+D7C6 la figura, segun los sombreros
+D7C7 en que esta el de los sombreros
+D7C8 pasos: se abre un poco
+D7C9 pasos: se abre mas
+D7CA pasos: abierta
+D7CB pasos que se queda
+D7CC pasos: se va cerrando
+D7CD pasos: cerrandose
+D8AC el azar
+D8AE cada 256 numeros, otra cuenta
+D8AF lo que se suma al azar
+D8E5 1: saca la pistola; o, al caer, 1: era inocente
+D8E6 1: era inocente
+D8E7 en que esta el del traje
+D8E8 pasos: primera espera
+D8E9 pasos: segunda
+D8EA pasos: tercera
+D8EB pasos quieto
+D8EC pasos: se va cerrando
+D8ED pasos: cerrandose
+D8EE pasos con la pistola en la mano
+DA0C 1: le han dado antes de sacar
+DA0D la figura quieto
+DA0E la figura sacando
+DA0F la figura al caer
+DA10 la figura en el suelo
+DA11 en que esta el pistolero
+DA12 pasos: primera espera
+DA13 pasos: segunda
+DA14 pasos: tercera
+DA15 pasos que tarda en sacar
+DA16 pasos que tarda en disparar
+EA90 el hueco de la puerta que se monta
+FB55 por donde va el nombre
+FB57 el puesto en la tabla
+FB94 el puesto, en letras
+FBF0 la linea de la pantalla

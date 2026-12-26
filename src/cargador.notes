@@ -1,0 +1,249 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xD73C El cargador. BLOAD"cas:",R lo trae a 0xD73C y salta aqui. Pone RAM en las cuatro paginas, lee los cuatro bloques que siguen (sin
+B 0xD73C cabecera, con la forma de los del Spectrum: una marca, los datos y el XOR de todos) y salta al juego. No mira si la lectura ha ido bien.
+L 0xD73C inicio Carga la pantalla y el juego y lo arranca
+D 0xD7A8 0xD7AC ranuras Las ranuras de antes (0xA8 y 0xFFFF) y las que ponen la RAM en todas las paginas; las llena 0xD828
+L 0xD7AC a_la_vram Copia BC bytes de HL a la VRAM DE
+L 0xD7BD pon_direccion Prepara la VRAM para escribir en HL
+L 0xD7CA apaga_pantalla Apaga la imagen
+L 0xD7D6 enciende_pantalla Enciende la imagen
+B 0xD7E2 Seis entradas para poner en cada pagina lo de antes (0xD7E2, 0xD7E7 y 0xD7EC) o la RAM (0xD7F1, 0xD7F6 y 0xD7FB). El cargador usa las tres ultimas.
+L 0xD7E2 antes_0 Lo de antes en la pagina 0; no la llama nadie
+L 0xD7E7 antes_1 Lo de antes en la pagina 1; no la llama nadie
+L 0xD7EC antes_2 Lo de antes en la pagina 2; no la llama nadie
+L 0xD7F1 ram_0 RAM en la pagina 0
+L 0xD7F6 ram_1 RAM en la pagina 1
+L 0xD7FB ram_2 RAM en la pagina 2
+L 0xD800 pagina_0 Cambia la pagina 0
+L 0xD806 pagina_1 Cambia la pagina 1
+L 0xD80C pagina_2 Cambia la pagina 2
+L 0xD810 pon_ranura Pone en 0xFFFF y en 0xA8 los bits de una pagina
+L 0xD828 busca_ram Busca en que ranura hay RAM para las paginas 0, 1 y 2
+L 0xD86D apunta_antes Apunta las ranuras de ahora
+L 0xD872 apunta_ram Apunta las ranuras con RAM
+L 0xD87F prueba_ranuras Prueba las 16 ranuras hasta que en HL se puede escribir
+L 0xD8A7 hay_ram Hay RAM y se queda puesta
+B 0xD8AA Copia del ENASLT de la BIOS, escrita para 0xAFC8: sus saltos y llamadas van a esa direccion. 0xD842 la lleva alli.
+L 0xD8AA enaslt Pone en la pagina de HL la ranura A, sin la BIOS
+L 0xD8B7 enaslt_sec Lo mismo con ranura secundaria
+L 0xD8CA mascaras Saca las mascaras de la ranura A y la pagina de HL
+L 0xD8EE secundaria Cambia la secundaria de la pagina
+D 0xD922 0xD924 hueco_ff Dos bytes sin uso
+B 0xD924 Lee de la cinta un bloque como los del Spectrum: marca A, DE bytes a IX. Las rutinas de la BIOS TAPION, TAPIN y STMOTR estan en la pagina 0,
+B 0xD924 tapada por la RAM: monta en 0xFC9A una rutina que cambia la ranura, llama a la BIOS y vuelve a cambiarla. Aprovecha las 24 posiciones
+B 0xD924 de variables del casete (0xFC8E-0xFCA5), que guarda en la pila y devuelve al final.
+L 0xD924 lee_bloque Lee de la cinta DE bytes a IX
+L 0xD971 un_byte Guarda el byte leido
+L 0xD98D otro_byte TAPIN: un byte de la cinta
+L 0xD9A3 fin_lectura Para el motor y deja las variables del casete como estaban
+B 0xD9C3 Lo que queda de la rutina de lectura original, que leia la cinta por su cuenta sin la BIOS: la cinta del recopilatorio 5 Aniversario la trae
+B 0xD9C3 entera en 0xD924-0xD9E7. En esta, 0xD924-0xD9C2 es otra rutina, que llama a la BIOS, y aqui sigue el final de la vieja. Nadie llega.
+L 0xD9C3 resto_1 El final de la que esperaba un cambio en la cinta; no se llega
+L 0xD9D6 resto_2 Para el motor del casete y pone el borde negro; nadie lo llama
+L 0xD9E5 resto_3 El final de la rutina original; no se llega
+C 0xd73d pila libre por encima de lo que va a cargar
+C 0xd740 busca la RAM de las paginas 0, 1 y 2
+C 0xd743 RAM en la pagina 0: desde aqui no hay BIOS a la vista
+C 0xd746 RAM en la pagina 1
+C 0xd749 RAM en la pagina 2
+C 0xd74c esta cinta no trae nada en 0xDAC0
+C 0xd74f 0x02BC: donde el juego busca su lista de cambios (0x033A)
+C 0xd752 100 bytes
+C 0xd755 lo que haya en la RAM en ese momento
+C 0xd757 imagen apagada mientras se lee la pantalla de carga
+C 0xd75a a 0x88B8
+C 0xd75e 12.388 bytes
+C 0xd761 marca 0
+C 0xd762 con acarreo, leer
+C 0xd766 los 100 primeros bytes no son dibujo
+C 0xd769 patrones
+C 0xd76c 6.144 bytes
+C 0xd772 los colores
+C 0xd775 a la tabla de colores
+C 0xd778 6.144 bytes
+C 0xd77e imagen encendida
+C 0xd781 el primer trozo del juego, a 0x0320
+C 0xd785 15.584 bytes
+C 0xd78d el segundo, a 0x4000
+C 0xd791 16.384 bytes
+C 0xd799 el tercero, a 0x8000
+C 0xd79d 20.044 bytes
+C 0xd7a5 al arranque del juego
+C 0xd7ad VRAM en HL
+C 0xd7b1 VRAM en DE otra vez
+C 0xd7b2 un byte
+C 0xd7b3 a la VRAM
+C 0xd7bd byte bajo
+C 0xd7c0 byte alto
+C 0xd7c3 escribir
+C 0xd7c7 espera
+C 0xd7cb deja libre el puerto
+C 0xd7cd 0xA0: sin imagen y con interrupciones
+C 0xd7d1 registro 1
+C 0xd7d7 deja libre el puerto
+C 0xd7d9 0xE0: con imagen y con interrupciones
+C 0xd7dd registro 1
+C 0xd7e2 las ranuras de antes
+C 0xd7e7 las ranuras de antes
+C 0xd7ec las ranuras de antes
+C 0xd7f1 las ranuras con la RAM
+C 0xd7f6 las ranuras con la RAM
+C 0xd7fb las ranuras con la RAM
+C 0xd800 los dos bits de la pagina
+C 0xd802 y los demas
+C 0xd806 los dos bits de la pagina
+C 0xd808 y los demas
+C 0xd80c los dos bits de la pagina
+C 0xd80e y los demas
+C 0xd811 la secundaria que se quiere
+C 0xd812 sus dos bits
+C 0xd814 la que hay
+C 0xd817 se lee del reves
+C 0xd818 lo de las otras paginas
+C 0xd81d la primaria, un byte antes
+C 0xd81e la que se quiere
+C 0xd829 se guarda lo que hay en 0x8000, para dejarlo como estaba
+C 0xd830 0x0024: ENASLT de la BIOS
+C 0xd833 la llamada de 0xD88A
+C 0xd836 pagina 1
+C 0xd83c pagina 2
+C 0xd842 para la pagina 0 no vale la BIOS, que esta en ella
+C 0xd848 122 bytes
+C 0xd84b se lleva una copia de ENASLT a 0xAFC8
+C 0xd850 y es la que se llama
+C 0xd853 pagina 0
+C 0xd85f vuelve a las ranuras de antes
+C 0xd868 y 0x8000, como estaba
+C 0xd875 la primaria
+C 0xd879 la secundaria
+C 0xd87c se lee del reves
+C 0xd87f ranura 0, con secundarias
+C 0xd881 cuatro primarias
+C 0xd883 quita la secundaria
+C 0xd885 cuatro secundarias
+C 0xd88a ENASLT, el de la BIOS o la copia; el numero lo escribe 0xD833 o 0xD850
+C 0xd88e escribe un 0x20
+C 0xd890 y lo lee
+C 0xd893 no es RAM
+C 0xd895 y un 0xFA
+C 0xd89a es RAM
+C 0xd89e la secundaria siguiente
+C 0xd8a2 la primaria siguiente
+C 0xd8aa mascaras y bits: es 0xD8CA
+C 0xd8ad si hay secundaria: es 0xD8B7
+C 0xd8b2 las otras paginas
+C 0xd8b3 la nueva
+C 0xd8b8 cambia la secundaria: es 0xD8EE
+C 0xd8bb la primaria
+C 0xd8be el valor nuevo de 0xFFFF
+C 0xd8c1 SLTTBL: la BIOS apunta ahi las secundarias
+C 0xd8cb la pagina, de los dos bits altos
+C 0xd8d1 los dos bits de una pagina
+C 0xd8d6 es 0xD8D3
+C 0xd8d9 E = los de la que se cambia
+C 0xd8db C = los de las demas
+C 0xd8de la ranura primaria
+C 0xd8e4 la repite en las cuatro paginas
+C 0xd8ea B = la de esa pagina
+C 0xd8ec bit 7: hay secundaria
+C 0xd8f0 la pagina 3
+C 0xd8fb la primaria en la pagina 3, para llegar a su 0xFFFF
+C 0xd901 la secundaria
+C 0xd906 la repite en las cuatro paginas
+C 0xd909 es 0xD906
+C 0xd90c la de esa pagina
+C 0xd911 lo que hay, del reves
+C 0xd91c la pagina 3, como estaba
+C 0xd91f deja la primaria
+C 0xd926 la marca, para luego
+C 0xd92b detras de la ultima variable
+C 0xd92e 12 palabras
+C 0xd934 a la pila
+C 0xd937 A = 0xFC
+C 0xd93a HL = la pila de ahora
+C 0xd93b la pila, al final de las variables del casete
+C 0xd93e en 0xFC9A queda esta rutina: out (c),l / exx / call 0x00E1 / exx / out (c),h / ret
+C 0xd952 y debajo, la pila de verdad
+C 0xd954 puerto de las ranuras
+C 0xd956 H = las de ahora, con RAM
+C 0xd958 A valia 0xFC
+C 0xd959 L = lo mismo con la BIOS en la pagina 0
+C 0xd95a TAPION: espera el tono
+C 0xd95d ha fallado
+C 0xd95f 0x00E4 en la llamada: TAPIN
+C 0xd964 la marca
+C 0xd967 ha fallado
+C 0xd969 el XOR empieza por ella
+C 0xd96b es la que se pedia?
+C 0xd96d no
+C 0xd96f empieza por mirar si quedan bytes
+C 0xd971 el byte
+C 0xd975 IX en BC
+C 0xd976 cae en 0xFC8E o mas arriba?
+C 0xd97a no
+C 0xd980 pasa de las variables del casete?
+C 0xd981 si
+C 0xd983 cae en ellas: el byte, a la copia de la pila
+C 0xd987 y en su sitio, lo que habia
+C 0xd98a el siguiente
+C 0xd98d la rutina montada en 0xFC9A
+C 0xd990 ha fallado
+C 0xd993 el XOR de todos
+C 0xd995 el color del borde, con el contador
+C 0xd998 quedan?
+C 0xd99d quedan
+C 0xd99f el acarreo de TAPIN
+C 0xd9a0 0 si ha ido bien
+C 0xd9a1 y el XOR de todo, que tiene que dar 0
+C 0xd9a3 0x00F3 en la llamada: STMOTR
+C 0xd9a8 A = 0: para el motor
+C 0xd9ad la pila de antes
+C 0xd9af las variables del casete
+C 0xd9b2 12 palabras
+C 0xd9c0 con acarreo, el XOR ha dado 0: ha ido bien. El cargador no lo mira
+C 0xd9d8 bit 4 del puerto C a 1: motor parado
+C 0xd9dc color 1, negro
+C 0xd763 lee de la cinta DE bytes a IX
+C 0xd76f copia BC bytes de HL a la VRAM DE
+C 0xd77b copia BC bytes de HL a la VRAM DE
+C 0xd78a lee de la cinta DE bytes a IX
+C 0xd796 lee de la cinta DE bytes a IX
+C 0xd7a2 lee de la cinta DE bytes a IX
+C 0xd7ae prepara la VRAM para escribir en HL
+C 0xd7b9 hasta que BC llegue a 0
+C 0xd7be direccion de la VRAM, byte bajo
+C 0xd7c5 y byte alto
+C 0xd7cf al registro 0 del VDP
+C 0xd7d3 al registro 1 del VDP
+C 0xd7db al registro 0 del VDP
+C 0xd7df al registro 1 del VDP
+C 0xd7e5 cambia la pagina 0
+C 0xd7ea cambia la pagina 1
+C 0xd7ef cambia la pagina 2
+C 0xd7f4 cambia la pagina 0
+C 0xd7f9 cambia la pagina 1
+C 0xd7fe cambia la pagina 2
+C 0xd804 pone en 0xFFFF y en 0xA8 los bits de una pagina
+C 0xd80a pone en 0xFFFF y en 0xA8 los bits de una pagina
+C 0xd82d apunta las ranuras de ahora
+C 0xd839 prueba las 16 ranuras hasta que en HL se puede escribir
+C 0xd83f prueba las 16 ranuras hasta que en HL se puede escribir
+C 0xd856 prueba las 16 ranuras hasta que en HL se puede escribir
+C 0xd859 apunta las ranuras con RAM
+C 0xd996 para el registro 7 del VDP
+C 0xd99b al registro 7 del VDP
+C 0xd9ce para el registro 7 del VDP
+C 0xd9d2 al registro 7 del VDP
+C 0xd9de para el registro 7 del VDP
+C 0xd9e2 al registro 7 del VDP
+L 0xd7b2 a_la_vram_1
+L 0xd875 apunta_ram_1
+L 0xd883 prueba_ranuras_1
+L 0xd887 prueba_ranuras_2
+L 0xd89c prueba_ranuras_3
+L 0xd8e4 mascaras_1
+L 0xd930 lee_bloque_1
+L 0xd988 un_byte_1
+L 0xd9a0 otro_byte_1
+L 0xd9b4 fin_lectura_1
+L 0xd9b9 fin_lectura_2
